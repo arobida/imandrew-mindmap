@@ -1,117 +1,109 @@
 import "./style.css";
+import { rooms } from "./house.ts";
+import { content } from "./content.ts";
+import { initCamera } from "./camera.ts";
 import { initBoys } from "./boys.ts";
-import { goTo, initCamera } from "./camera.ts";
-import { initGlow } from "./glow.ts";
 import { initMinimap } from "./minimap.ts";
-import { GAP, HOUSE, rooms, type Room } from "./house.ts";
+import { initGlow } from "./glow.ts";
 
-const TINTS = ["#ffd23f", "#3ee0a8", "#ff7a2f", "#8a5cff", "#ff5fa2", "#4cc9ff", "#c9b8ff"];
-const dlgId = (r: Room, hid: string) => `dlg-${r.id}-${hid}`;
 const SMALL = innerWidth * devicePixelRatio < 1400;
 const bgOf = (u: string) => (SMALL ? u.replace(".webp", "@half.webp") : u);
-const pct = (n: number) => `${n}%`;
 
-const roomHtml = (r: Room, i: number) => `
-<section id="${r.id}" class="room" data-bg="${bgOf(r.image)}" style="left:${r.rect.x}px;top:${r.rect.y}px;width:${r.rect.w}px;height:${r.rect.h}px;--tint:${TINTS[i % TINTS.length]}">
-  <h2 class="vh">${r.title}</h2>
-  ${r.hotspots
-    .map(
-      (h) =>
-        `<button class="prop" type="button" aria-label="${h.label}" data-dlg="${dlgId(r, h.id)}" style="left:${pct(h.x)};top:${pct(h.y)};width:${pct(h.w)};height:${pct(h.h)};z-index:${Math.round(h.depth * 100)}">${h.photos ? `<span class="frames" style="gap:${(GAP / (h.photos.reduce((a, p) => a + p.w / p.h, 0) + GAP * (h.photos.length - 1))) * 100}%">${h.photos.map((p) => `<span class="frame" style="aspect-ratio:${p.w}/${p.h}"><img data-src="${p.src}" alt="" /></span>`).join("")}</span>` : `<img data-src="${h.prop}" alt="" />`}</button>`,
-    )
-    .join("")}
-  <button class="dad" type="button" aria-label="Dad, ${r.title}" data-dlg="${r.hotspots[0] ? dlgId(r, r.hotspots[0].id) : ""}" style="left:${pct(r.dad.x)};top:${pct(r.dad.y)};width:${pct(r.dad.w)};height:${pct(r.dad.h)};z-index:${Math.round(r.dad.y + r.dad.h)}"><img data-src="${r.dad.pose}" alt="" /></button>
-</section>`;
+const app = document.querySelector<HTMLDivElement>("#app")!;
+app.innerHTML = `
+  <header id="hud">
+    <a class="brand" href="#overview">im<span>andrew</span></a>
+    <nav>
+      ${rooms.map((r) => `<a href="#${r.id}">${r.name}</a>`).join("")}
+    </nav>
+    <button id="map-open" class="btn small" aria-haspopup="dialog">Map</button>
+  </header>
+  <main id="world" aria-label="Andrew's house — scroll or drag to explore">
+    ${rooms
+      .map(
+        (r) => `
+      <section class="room" data-room="${r.id}" data-floor="${r.floor}"
+               style="--x0:${r.span[0]};--x1:${r.span[1]}" aria-label="${r.name} room">
+        <img class="bg" data-src="${bgOf(r.bg)}" alt="" />
+        <div class="props">
+          ${r.hotspots
+            .map(
+              (h) => `
+            <button class="prop" data-hotspot="${h.id}" style="left:${h.x}%;top:${h.y}%"
+                    aria-label="${h.label}">
+              <img data-src="${bgOf(propOf(r.id, h))}" alt="" />
+              <span class="tag">${h.label}</span>
+            </button>`,
+            )
+            .join("")}
+        </div>
+        <div class="floor"></div>
+      </section>`,
+      )
+      .join("")}
+  </main>
+  <p id="hint">Scroll to explore · click the glowing things</p>
+  <dialog id="sheet"></dialog>
+`;
 
-const dialogHtml = (r: Room) =>
-  r.hotspots
-    .map(
-      (h) =>
-        `<dialog id="${dlgId(r, h.id)}" aria-labelledby="${dlgId(r, h.id)}-t"><button class="btn small close" type="button" aria-label="Close">Close</button><h3 id="${dlgId(r, h.id)}-t">${h.label}</h3>${h.panel}</dialog>`,
-    )
-    .join("");
+function propOf(roomId: string, h: { id: string; photos?: boolean }) {
+  return h.photos
+    ? `/game/rooms/${roomId}/props/${h.id}.webp`
+    : `/game/enhanced/rooms/${roomId}/props/${h.id}.webp`;
+}
 
-document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
-<a class="skip" href="#rooms-list">Skip the scene</a>
-<header class="bar"><a class="logo" href="/">@theafr</a><button id="map-btn" class="btn small" type="button">Map</button></header>
-<main id="stage"><div id="world" style="width:${HOUSE.w}px;height:${HOUSE.h}px">${rooms.map(roomHtml).join("")}</div></main>
-<nav id="rooms-list" class="sr-focus" tabindex="-1" aria-label="All rooms">${rooms
-  .map(
-    (r) =>
-      `<h2>${r.title}</h2><ul>${r.hotspots.map((h) => `<li><button class="btn small" type="button" data-dlg="${dlgId(r, h.id)}">${h.label}</button></li>`).join("")}</ul>`,
-  )
-  .join("")}</nav>
-${rooms.map(dialogHtml).join("")}`;
+const world = document.querySelector<HTMLElement>("#world")!;
+const sheet = document.querySelector<HTMLDialogElement>("#sheet")!;
 
-export const world = document.querySelector<HTMLElement>("#world")!;
-
-// Room art loads only for the active room and its neighbours in nav order.
-const loadRoom = (el?: HTMLElement) => {
-  if (!el || el.dataset.bg === undefined) return;
-  el.style.backgroundImage = `url('${el.dataset.bg}')`;
-  delete el.dataset.bg;
-  el.querySelectorAll<HTMLImageElement>("img[data-src]").forEach((img) => {
-    img.src = img.dataset.src!;
-    delete img.dataset.src;
-  });
-};
-addEventListener("roomchange", (e) => {
-  const i = rooms.findIndex((r) => r.id === (e as CustomEvent<{ id: string }>).detail.id);
-  for (const k of [i - 1, i, i + 1])
-    if (rooms[k]) loadRoom(document.getElementById(rooms[k].id) as HTMLElement);
-});
-
-initCamera(world);
-const idle = (fn: () => void) =>
-  "requestIdleCallback" in window
-    ? requestIdleCallback(fn, { timeout: 2000 })
-    : setTimeout(fn, 200);
-idle(() => initBoys(world));
-
-// Parallax: pointer position over the stage (-1..1) sets --px/--py on the active room.
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-  document.querySelector<HTMLElement>("#stage")!.addEventListener("pointermove", (e) => {
-    const room = document.querySelector<HTMLElement>(".room[data-active]");
-    room?.style.setProperty("--px", ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
-    room?.style.setProperty("--py", ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
-  });
-initMinimap();
-idle(() => void initGlow());
-
-// Hide broken images; the tinted room box and dashed hit areas remain.
-addEventListener(
-  "error",
-  (e) => {
-    if (!(e.target instanceof HTMLImageElement)) return;
-    e.target.style.visibility = "hidden";
-    e.target.closest(".prop,.dad")?.classList.add("noimg");
+/* Lazy-paint a room the first time it nears the viewport. */
+const io = new IntersectionObserver(
+  (entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.querySelectorAll<HTMLImageElement>("img[data-src]").forEach((img) => {
+        img.src = img.dataset.src!;
+        img.removeAttribute("data-src");
+      });
+      io.unobserve(e.target);
+    }
   },
-  true,
+  { root: null, rootMargin: "120%" },
 );
+world.querySelectorAll(".room").forEach((r) => io.observe(r));
 
-document.addEventListener("click", (e) => {
-  const t = e.target as HTMLElement;
-  const open = t.closest<HTMLElement>("[data-dlg]");
-  if (open?.dataset.dlg)
-    document.querySelector<HTMLDialogElement>(`#${open.dataset.dlg}`)?.showModal();
-  else if (t.closest(".close")) t.closest("dialog")?.close();
-  else if (t instanceof HTMLDialogElement) t.close(); // backdrop click
+/* Prop → dialog sheet. Focus returns to the prop on close. */
+let lastFocus: HTMLElement | null = null;
+world.addEventListener("click", (e) => {
+  const prop = (e.target as HTMLElement).closest<HTMLElement>(".prop");
+  if (!prop) return;
+  const room = prop.closest<HTMLElement>(".room")!.dataset.room!;
+  const r = rooms.find((x) => x.id === room)!;
+  const h = r.hotspots.find((x) => x.id === prop.dataset.hotspot)!;
+  const c = content[h.content];
+  lastFocus = prop;
+  sheet.innerHTML = `
+    <button class="btn small close" aria-label="Close">✕</button>
+    <h2>${c.title}</h2>
+    ${c.body}
+    ${c.links?.map((l) => `<a class="btn" href="${l.href}" target="_blank" rel="noreferrer">${l.label}</a>`).join("") ?? ""}
+  `;
+  sheet.dataset.room = room;
+  sheet.showModal();
+  room && prop.closest(".room")?.dispatchEvent(new CustomEvent("goto", { detail: h.node }));
 });
-
-document.querySelector(".skip")!.addEventListener("click", (e) => {
-  e.preventDefault(); // a hash change would scroll the camera
-  document.querySelector<HTMLElement>("#rooms-list")!.focus();
+sheet.addEventListener("click", (e) => {
+  if ((e.target as HTMLElement).closest(".close") || e.target === sheet) sheet.close();
 });
+sheet.addEventListener("close", () => lastFocus?.focus());
 
-// ArrowLeft/Right step between rooms unless the user is typing or a dialog is open.
-document.addEventListener("keydown", (e) => {
-  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-  if (
-    document.querySelector("dialog[open]") ||
-    (e.target as HTMLElement).closest("input,textarea,select")
-  )
-    return;
-  const i = Math.round(scrollY / innerHeight) + (e.key === "ArrowRight" ? 1 : -1);
-  if (i >= 0 && i <= rooms.length) goTo(i ? rooms[i - 1].id : "");
+/* Boot modules. */
+initCamera(world);
+initBoys(world, () => {});
+initMinimap(world);
+initGlow(world);
+
+/* Keep hash nav accessible: rooms are also headings for screen readers. */
+addEventListener("roomchange", (e) => {
+  const id = (e as CustomEvent<{ id: string }>).detail.id;
+  history.replaceState(null, "", id === "overview" ? " " : `#${id}`);
 });
