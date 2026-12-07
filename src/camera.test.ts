@@ -69,3 +69,19 @@ test("mobile: rooms cover height, pan is clamped to the room edges", () => {
   expect(h.x).toBeGreaterThanOrEqual(-1e-6);
   expect(h.x + HOUSE.w * h.s).toBeLessThanOrEqual(mw + 1e-6);
 });
+
+test("phone: a room covers the screen, centred on Dad unless that crosses the room's edge", () => {
+  const [w, h] = [390, 844];
+  rooms.forEach((r, i) => {
+    const { x, s } = cameraAt(i + 1, w, h);
+    const dadX = x + (r.rect.x + ((r.dad.x + r.dad.w / 2) / 100) * r.rect.w) * s;
+    const left = x + r.rect.x * s;
+    const right = x + (r.rect.x + r.rect.w) * s;
+    expect(left).toBeLessThanOrEqual(1e-6);
+    expect(right).toBeGreaterThanOrEqual(w - 1e-6);
+    // Dad is on screen, centred where the room's edges allow it.
+    expect(dadX).toBeGreaterThan(0);
+    expect(dadX).toBeLessThan(w);
+    if (left < -1e-6 && right > w + 1e-6) expect(Math.abs(dadX - w / 2)).toBeLessThan(1);
+  });
+});

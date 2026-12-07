@@ -2,17 +2,23 @@ import { HOUSE, rooms } from "./house.ts";
 
 type Cam = { x: number; y: number; s: number };
 
-const stops = [{ x: 0, y: 0, w: HOUSE.w, h: HOUSE.h }, ...rooms.map((r) => r.rect)];
+// focus: world x the camera centres on when a room is wider than the screen (Dad's spot).
+const stops = [
+  { x: 0, y: 0, w: HOUSE.w, h: HOUSE.h, focus: HOUSE.w / 2 },
+  ...rooms.map((r) => ({
+    ...r.rect,
+    focus: r.rect.x + ((r.dad.x + r.dad.w / 2) / 100) * r.rect.w,
+  })),
+];
 
 export const MOBILE = 900;
 
-/** Rooms on narrow screens cover the viewport height; `pan` (px) shifts sideways, clamped to the room's edges. */
+/** Rooms on narrow screens cover the viewport height, centred on Dad; `pan` (px) shifts sideways, clamped to the room's edges. */
 const fit = (r: (typeof stops)[number], vw: number, vh: number, pan = 0, room = false): Cam => {
-  const cover = room && vw < MOBILE;
+  const cover = room && vw < MOBILE && vw < r.w * (vh / r.h);
   const s = cover ? vh / r.h : Math.min(vw / r.w, vh / r.h);
-  const m = cover ? Math.max(0, (r.w * s - vw) / 2) : 0;
-  const p = Math.min(m, Math.max(-m, pan));
-  const x = (vw - r.w * s) / 2 - r.x * s + p;
+  const free = vw / 2 - (cover ? r.focus : r.x + r.w / 2) * s + (cover ? pan : 0);
+  const x = cover ? Math.min(-r.x * s, Math.max(vw - (r.x + r.w) * s, free)) : free;
   const y = (vh - r.h * s) / 2 - r.y * s;
   if (!room) return { s, x, y };
   // Keep the viewport inside the house image so no empty stage shows past its edges.
@@ -47,13 +53,46 @@ export function initCamera(world: HTMLElement) {
   scroller.innerHTML = stops.map(() => `<div class="section-height"></div>`).join("");
   document.body.append(scroller);
 
+  // Mobile: buttons to look along a room wider than the screen (drag does the same).
+  const looks = (["left", "right"] as const).map((side) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = `look look-${side}`;
+    b.setAttribute("aria-label", `Look ${side}`);
+    b.addEventListener("click", () => glide(side === "left" ? 1 : -1));
+    document.body.append(b);
+    return b;
+  });
+
   let active = -1;
   let pan = 0;
+  const panned = (p: number) => {
+    const t = Math.round(scrollY / innerHeight);
+    return cameraAt(t, innerWidth, innerHeight, p).x - cameraAt(t, innerWidth, innerHeight).x;
+  };
+  let glideRaf = 0;
+  const glide = (dir: number) => {
+    cancelAnimationFrame(glideRaf);
+    const from = pan;
+    const to = panned(pan + dir * innerWidth * 0.6);
+    const t0 = performance.now();
+    const ms = reduced() ? 0 : 450;
+    const tick = (now: number) => {
+      const f = ms ? Math.min(1, (now - t0) / ms) : 1;
+      pan = from + (to - from) * (1 - (1 - f) ** 3);
+      apply();
+      if (f < 1) glideRaf = requestAnimationFrame(tick);
+    };
+    glideRaf = requestAnimationFrame(tick);
+  };
   const apply = () => {
     const t = scrollY / innerHeight;
     const near = Math.round(t);
     const fade = Math.max(0, 1 - 2 * Math.abs(t - near)); // pan eases out as we scroll away
     const { x, y, s } = cameraAt(t, innerWidth, innerHeight, pan * fade);
+    const settled = near > 0 && Math.abs(t - near) < 0.1;
+    looks[0].hidden = !settled || Math.abs(panned(pan + 1) - pan) < 0.5;
+    looks[1].hidden = !settled || Math.abs(panned(pan - 1) - pan) < 0.5;
     document.body.toggleAttribute("data-hero", t < 0.5);
     world.style.transform = `translate(${x}px,${y}px) scale(${s})`;
     if (Math.abs(t - near) > 0.02) return;
@@ -83,7 +122,10 @@ export function initCamera(world: HTMLElement) {
   const stage = world.parentElement!;
   let drag: { id: number; x0: number; pan0: number; moved: boolean } | null = null;
   stage.addEventListener("pointerdown", (e) => {
-    if (innerWidth < MOBILE) drag = { id: e.pointerId, x0: e.clientX, pan0: pan, moved: false };
+    if (innerWidth < MOBILE) {
+      cancelAnimationFrame(glideRaf);
+      drag = { id: e.pointerId, x0: e.clientX, pan0: pan, moved: false };
+    }
   });
   stage.addEventListener("pointermove", (e) => {
     if (!drag || e.pointerId !== drag.id) return;
@@ -91,9 +133,7 @@ export function initCamera(world: HTMLElement) {
     if (!drag.moved && Math.abs(dx) < 6) return;
     if (!drag.moved) stage.setPointerCapture(e.pointerId);
     drag.moved = true;
-    const t = Math.round(scrollY / innerHeight);
-    const [w, h] = [innerWidth, innerHeight];
-    pan = cameraAt(t, w, h, drag.pan0 + dx).x - cameraAt(t, w, h).x; // clamped to the room
+    pan = panned(drag.pan0 + dx); // clamped to the room
     apply();
   });
   const end = () => {

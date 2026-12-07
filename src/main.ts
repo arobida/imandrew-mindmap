@@ -27,7 +27,7 @@ const dialogHtml = (r: Room) =>
   r.hotspots
     .map(
       (h) =>
-        `<dialog id="${dlgId(r, h.id)}" aria-labelledby="${dlgId(r, h.id)}-t"><button class="btn small close" type="button" aria-label="Close">Close</button><h3 id="${dlgId(r, h.id)}-t">${h.label}</h3>${h.panel}</dialog>`,
+        `<dialog id="${dlgId(r, h.id)}" aria-labelledby="${dlgId(r, h.id)}-t"><button class="btn small close" type="button" aria-label="Close">×</button><h3 id="${dlgId(r, h.id)}-t">${h.label}</h3>${h.panel}</dialog>`,
     )
     .join("");
 

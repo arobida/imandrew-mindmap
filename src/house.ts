@@ -126,7 +126,7 @@ export const rooms: Room[] = [
       [
         "storybook",
         "From Glitch to Glory",
-        `${img("From Glitch to Glory", "/art/glitch-to-glory.png")}<p>I like small systems, fast interfaces and software that earns its place in your day. I handle the work from first sketch to deployment.</p>`,
+        `${img("From Glitch to Glory", "/art/glitch-to-glory.webp")}<p>I like small systems, fast interfaces and software that earns its place in your day. I handle the work from first sketch to deployment.</p>`,
       ],
       [
         "envelope",
@@ -141,7 +141,7 @@ export const rooms: Room[] = [
       [
         "nameplate",
         "@theafr",
-        `${img("Stylized portrait of Andrew Robida", "/art/developer-avatar.png")}<p class="profile">Andrew Robida, <b>@theafr</b></p><p>I'm Andrew, a solo developer, Marine veteran and dad. I turn tangled problems into tools people can actually use.</p>`,
+        `${img("Stylized portrait of Andrew Robida", "/art/developer-avatar.webp")}<p class="profile">Andrew Robida, <b>@theafr</b></p><p>I'm Andrew, a solo developer, Marine veteran and dad. I turn tangled problems into tools people can actually use.</p>`,
       ],
     ],
   ),
@@ -219,12 +219,12 @@ shell   Bun, Deno, Bash, custom CLIs</pre></div>`,
     [
       "theater",
       "Movies and games",
-      `${img("Popcorn at the movies", "/art/movie-night.png")}<h3>Movies and games</h3><p>Movies, games, good food and an idea to tinker with. Not every interest needs a deliverable.</p>`,
+      `${img("Popcorn at the movies", "/art/movie-night.webp")}<h3>Movies and games</h3><p>Movies, games, good food and an idea to tinker with. Not every interest needs a deliverable.</p>`,
     ],
     [
       "gym",
       "Fitness",
-      `${img("Andrew at his desk", "/art/developer-at-desk.png")}<h3>Fitness</h3><p>Training resets my head and builds discipline that carries into everything else.</p>`,
+      `${img("Andrew at his desk", "/art/developer-at-desk.webp")}<h3>Fitness</h3><p>Training resets my head and builds discipline that carries into everything else.</p>`,
     ],
     [
       "beach-chair",
