@@ -472,20 +472,39 @@ dialog .btn.close {
     opacity 0.3s ease-out,
     transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.1);
 }
-/* Idle sheet: step through its 6 cells (img is 6 cells wide, so -100% of the img = past the last). */
-.dad .sheet.idle img {
-  animation: dad-idle 2.4s steps(6) infinite;
-}
+/* Idle sheet cells: 0 neutral, 1-3 breath in/peak/out, 4 blink, 5 neutral. Cell k sits at k * 20%.
+   Slow breath, a long rest, then one quick blink, so it reads as alive rather than flickering. */
 @keyframes dad-idle {
-  to {
-    translate: -100% 0;
+  0% {
+    background-position-x: 0%;
+  }
+  14% {
+    background-position-x: 20%;
+  }
+  28% {
+    background-position-x: 40%;
+  }
+  42% {
+    background-position-x: 60%;
+  }
+  56% {
+    background-position-x: 100%;
+  }
+  93% {
+    background-position-x: 80%;
+  }
+  95.5%,
+  100% {
+    background-position-x: 0%;
   }
 }
 
 /* Dad idle: the sheet breathes and blinks; an occasional tilt via rotate on top. */
 .dad .sheet.idle {
   transform-origin: 50% 100%;
-  animation: dad-tilt 11s ease-in-out infinite;
+  animation:
+    dad-idle 6.5s step-end infinite,
+    dad-tilt 11s ease-in-out infinite;
 }
 @keyframes dad-tilt {
   0%,
@@ -507,8 +526,7 @@ dialog .btn.close {
 }
 @media (prefers-reduced-motion: reduce) {
   .dad .sheet,
-  .dad .sheet.idle,
-  .dad .sheet.idle img {
+  .dad .sheet.idle {
     animation: none;
   }
   .dad {
@@ -542,22 +560,17 @@ dialog .btn.close {
 .sheet {
   display: block;
   height: 100%;
-  aspect-ratio: var(--cell, 3 / 4);
-  overflow: hidden;
+  aspect-ratio: 3 / 4; /* until sheet.ts sets the real cell size */
+  background: no-repeat 0 0;
+  background-size: calc(var(--n, 1) * 100%) 100%;
+  /* cell f of n: 0% is the first cell, 100% the last */
+  background-position-x: calc(var(--f, 0) / max(var(--n, 1) - 1, 1) * 100%);
 }
 .dad .sheet {
   position: absolute;
   bottom: 0;
   left: 50%;
   translate: -50% 0;
-}
-.dad .sheet img,
-.boy .sheet img {
-  width: auto;
-  max-width: none;
-  height: 100%;
-  object-fit: fill;
-  translate: calc(var(--f, 0) * -100% / var(--n, 1)) 0;
 }
 .boy.noimg {
   width: 40px;
@@ -568,9 +581,6 @@ dialog .btn.close {
 }
 .boy-ethan.noimg {
   background: #4a9bd9;
-}
-.boy.noimg img {
-  display: none;
 }
 
 /* mobile: map is the main nav */

@@ -1,4 +1,5 @@
 import { edges, nodes, rooms } from "./house.ts";
+import { loadSheet } from "./sheet.ts";
 
 const SPEED = 300; // world px/s
 const BASE_H = 300; // layout height of .boy (style.css); render() scales from it
@@ -137,17 +138,13 @@ export function initBoys(world: HTMLElement) {
     const sheet = document.createElement("span");
     sheet.className = "sheet";
     sheet.style.setProperty("--n", "4");
-    const img = document.createElement("img");
-    img.alt = "";
-    img.addEventListener("error", () => el.classList.add("noimg"));
-    sheet.append(img);
     el.append(sheet);
     world.append(el);
     return {
       name,
       el,
       sheet,
-      img,
+      loaded: false,
       odo: 0,
       lastX: NaN,
       lastY: NaN,
@@ -163,7 +160,7 @@ export function initBoys(world: HTMLElement) {
   let started = !!document.querySelector(".room[data-active]"); // pose art waits for the first roomchange
   const render = () => {
     for (const b of els) {
-      const { name, el, sheet, img } = b;
+      const { name, el, sheet } = b;
       const s = state[name];
       const p = pos(s);
       const room = rooms.find((r) => r.id === roomOf(s.to));
@@ -207,7 +204,10 @@ export function initBoys(world: HTMLElement) {
       sheet.style.translate = `0 ${-lift * 0.04 * BASE_H * (s.pose === "run" ? 1 : 0)}px`;
       sheet.style.scale =
         s.pose === "run" && !reduced ? `${1 + 0.04 * (1 - lift)} ${1 - 0.05 * (1 - lift)}` : "";
-      if (started && !img.getAttribute("src")) img.src = `/game/characters/${name}-sheet.webp`;
+      if (started && !b.loaded) {
+        b.loaded = true;
+        loadSheet(sheet, `/game/characters/${name}-sheet.webp`, () => el.classList.add("noimg"));
+      }
     }
   };
   const advance = (dt: number) => {

@@ -1,3 +1,4 @@
+import { loadSheet } from "./sheet.ts";
 import "./style.css";
 import { initBoys } from "./boys.ts";
 import { initDepth } from "./depth.ts";
@@ -21,7 +22,7 @@ const roomHtml = (r: Room, i: number) => `
         `<button class="prop" type="button" aria-label="${h.label}" data-dlg="${dlgId(r, h.id)}" style="left:${pct(h.x)};top:${pct(h.y)};width:${pct(h.w)};height:${pct(h.h)};z-index:${Math.round(h.depth * 100)}">${h.photos ? `<span class="frames" style="gap:${(GAP / (h.photos.reduce((a, p) => a + p.w / p.h, 0) + GAP * (h.photos.length - 1))) * 100}%">${h.photos.map((p) => `<span class="frame" style="aspect-ratio:${p.w}/${p.h}"><img data-src="${p.src}" alt="" /></span>`).join("")}</span>` : `<img data-src="${h.prop}" alt="" />`}</button>`,
     )
     .join("")}
-  <button class="dad" type="button" aria-label="Dad, ${r.title}" data-dlg="${r.hotspots[0] ? dlgId(r, r.hotspots[0].id) : ""}" style="left:${pct(r.dad.x)};top:${pct(r.dad.y)};width:${pct(r.dad.w)};height:${pct(r.dad.h)};z-index:${Math.round(r.dad.y + r.dad.h)}"><span class="sheet idle" style="--n:6"><img data-src="${r.dad.idle}" alt="" /></span></button>
+  <button class="dad" type="button" aria-label="Dad, ${r.title}" data-dlg="${r.hotspots[0] ? dlgId(r, r.hotspots[0].id) : ""}" style="left:${pct(r.dad.x)};top:${pct(r.dad.y)};width:${pct(r.dad.w)};height:${pct(r.dad.h)};z-index:${Math.round(r.dad.y + r.dad.h)}"><span class="sheet idle" style="--n:6" data-sheet="${r.dad.idle}"></span></button>
 </section>`;
 
 const dialogHtml = (r: Room) =>
@@ -51,6 +52,10 @@ const loadRoom = (el?: HTMLElement) => {
   if (!el || el.dataset.bg === undefined) return;
   el.style.backgroundImage = `url('${el.dataset.bg}')`;
   delete el.dataset.bg;
+  el.querySelectorAll<HTMLElement>("[data-sheet]").forEach((s) => {
+    loadSheet(s, s.dataset.sheet!, () => s.closest(".dad")?.classList.add("noimg"));
+    delete s.dataset.sheet;
+  });
   el.querySelectorAll<HTMLImageElement>("img[data-src]").forEach((img) => {
     img.src = img.dataset.src!;
     delete img.dataset.src;
@@ -90,20 +95,6 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
   });
 initMinimap();
 idle(() => void initGlow());
-
-// Sprite sheets: size the window to one cell once the strip's real size is known.
-// On document: element load events never reach window.
-document.addEventListener(
-  "load",
-  (e) => {
-    const img = e.target;
-    if (!(img instanceof HTMLImageElement) || !img.parentElement?.classList.contains("sheet"))
-      return;
-    const n = Number(getComputedStyle(img.parentElement).getPropertyValue("--n")) || 1;
-    img.parentElement.style.aspectRatio = `${img.naturalWidth / n} / ${img.naturalHeight}`;
-  },
-  true,
-);
 
 // Hide broken images; the tinted room box and dashed hit areas remain.
 addEventListener(
