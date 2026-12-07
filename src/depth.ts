@@ -2,6 +2,7 @@
 // Without WebGPU, or under reduced motion, rooms keep their plain CSS background.
 import { effect, frame as gpuFrame, init, sampler, surface, texture } from "vgpu";
 import depthShader from "./shaders/depth.wgsl";
+import { MOBILE } from "./camera.ts";
 import { rooms } from "./house.ts";
 
 const AMOUNT = 0.035; // max UV shift of the nearest pixels; the far wall moves opposite by as much
@@ -10,6 +11,9 @@ const bitmap = async (url: string) =>
   createImageBitmap(await (await fetch(url)).blob(), { colorSpaceConversion: "none" });
 
 type Gpu = Awaited<ReturnType<typeof init>>;
+// Phones and small screens get the @half art: a quarter of the GPU memory and download.
+const SMALL = innerWidth < MOBILE || innerWidth * devicePixelRatio < 1400;
+const half = (u: string) => (SMALL ? u.replace(".webp", "@half.webp") : u);
 
 export async function initDepth() {
   if (!navigator.gpu || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -42,7 +46,10 @@ async function mount(gpu: Gpu, id: string) {
   if (!room || !def) return;
   let img: ImageBitmap, dep: ImageBitmap;
   try {
-    [img, dep] = await Promise.all([bitmap(def.image), bitmap(`/game/rooms/${id}-depth.webp`)]);
+    [img, dep] = await Promise.all([
+      bitmap(half(def.image)),
+      bitmap(half(`/game/rooms/${id}-depth.webp`)),
+    ]);
   } catch {
     return; // missing art: keep the CSS background
   }
