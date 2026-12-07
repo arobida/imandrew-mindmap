@@ -10,12 +10,11 @@
     "prepare": "vp config"
   },
   "dependencies": {
-    "typegpu": "^0.12.12"
+    "vgpu": "0.6.0"
   },
   "devDependencies": {
     "@webgpu/types": "^0.1.74",
     "typescript": "~7.0.2",
-    "unplugin-typegpu": "^0.12.9",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
     "vite-plus": "1.7.0"
   },

@@ -1,8 +1,8 @@
-import typegpu from "unplugin-typegpu/vite";
+import wgsl from "@vgpu/wgsl/loader-vite";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
-  plugins: [typegpu()],
+  plugins: [wgsl()],
   staged: {
     "*": "vp check --fix",
   },
