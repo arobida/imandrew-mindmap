@@ -427,8 +427,40 @@ dialog h3 {
 }
 
 /* parallax */
-/* Dad idle: breathing via scale, occasional tilt via rotate (separate properties, no clash). */
-.dad .sheet {
+/* Dad is only in the room you're in; he walks in shortly after you arrive (main.ts). */
+.dad {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(-40%);
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.1),
+    visibility 0s 0.3s;
+}
+.dad[data-here] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.1);
+}
+/* Idle sheet: step through its 6 cells (img is 6 cells wide, so -100% of the img = past the last). */
+.dad .sheet.idle img {
+  animation: dad-idle 2.4s steps(6) infinite;
+}
+@keyframes dad-idle {
+  to {
+    translate: -100% 0;
+  }
+}
+
+/* Dad idle: breathing via scale, occasional tilt via rotate (separate properties, no clash).
+   The idle sheet already breathes, so it only gets the tilt. */
+.dad .sheet.idle {
+  animation: dad-tilt 11s ease-in-out infinite;
+}
+.dad .sheet:not(.idle) {
   transform-origin: 50% 100%;
   animation:
     dad-breathe 4s ease-in-out infinite,
@@ -458,8 +490,14 @@ dialog h3 {
   translate: calc(var(--px, 0) * 6px) calc(var(--py, 0) * 6px);
 }
 @media (prefers-reduced-motion: reduce) {
-  .dad .sheet {
+  .dad .sheet,
+  .dad .sheet.idle,
+  .dad .sheet.idle img {
     animation: none;
+  }
+  .dad {
+    transform: none;
+    transition: none;
   }
   .room[data-active] .prop,
   .room[data-active] .dad,

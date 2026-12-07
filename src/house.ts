@@ -7,6 +7,7 @@ export const RECTS = rects;
 export const HOUSE = { w: 4096, h: 2600 };
 export const DAD_SHEET = "/game/characters/dad-sheet.webp";
 // Frame order of DAD_SHEET, built by scripts/optimize-game-assets.sh.
+export const DAD_IDLE_SHEET = "/game/characters/dad-idle-sheet.webp"; // 6-frame loop of the "about" pose
 const DAD_FRAMES = ["about", "projects", "career", "tools", "family", "hobbies"];
 
 type Box = { x: number; y: number; w: number; h: number };

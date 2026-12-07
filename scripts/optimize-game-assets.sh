@@ -83,6 +83,7 @@ sheet() {
 }
 for b in david ethan; do sheet "$b" "$b-run1" "$b-run2" "$b-jump" "$b-crouch"; done
 sheet dad dad-about dad-projects dad-career dad-tools dad-family dad-hobbies
+sheet dad-idle dad-idle1 dad-idle2 dad-idle3 dad-idle4 dad-idle5 dad-idle6
 
 echo
 echo "== sizes (public/game)"
