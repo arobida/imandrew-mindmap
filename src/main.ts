@@ -83,9 +83,8 @@ const idle = (fn: () => void) =>
     ? requestIdleCallback(fn, { timeout: 2000 })
     : setTimeout(fn, 200);
 idle(() => initBoys(world));
-// TypeGPU (~85 KB gz) loads only when the 2.5D prototype is asked for.
-if (new URLSearchParams(location.search).has("depth"))
-  idle(() => void import("./depth.ts").then((m) => m.initDepth()));
+// 2.5D renderer (vgpu, ~50 KB gz) loads after first paint; rooms stay flat until it is ready.
+idle(() => void import("./depth.ts").then((m) => m.initDepth()));
 
 // Parallax: pointer position over the stage (-1..1) sets --px/--py on the active room.
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches)

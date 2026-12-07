@@ -1,32 +1,48 @@
-// 2.5D prototype: the About room painting drawn through a depth map with parallax occlusion (WebGPU).
-// Opt-in with ?depth. Without WebGPU, or under reduced motion, the room keeps its plain CSS background.
+// 2.5D rooms: each room painting is drawn through its depth map with parallax occlusion (WebGPU).
+// Without WebGPU, or under reduced motion, rooms keep their plain CSS background.
 import { effect, frame as gpuFrame, init, sampler, surface, texture } from "vgpu";
 import depthShader from "./shaders/depth.wgsl";
 import { rooms } from "./house.ts";
 
-const ROOM = "about";
-const DEPTH = `/game/rooms/${ROOM}-depth.webp`;
 const AMOUNT = 0.035; // max UV shift of the nearest pixels; the far wall moves opposite by as much
 
 const bitmap = async (url: string) =>
   createImageBitmap(await (await fetch(url)).blob(), { colorSpaceConversion: "none" });
 
-export async function initDepth() {
-  if (!new URLSearchParams(location.search).has("depth")) return;
-  if (!navigator.gpu || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const room = document.getElementById(ROOM);
-  const def = rooms.find((r) => r.id === ROOM);
-  if (!room || !def) return;
+type Gpu = Awaited<ReturnType<typeof init>>;
 
-  let gpu: Awaited<ReturnType<typeof init>>;
+export async function initDepth() {
+  if (!navigator.gpu || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let gpu: Gpu;
   try {
     gpu = await init();
   } catch {
-    return; // no adapter/device: keep the CSS background
+    return; // no adapter/device: keep the CSS backgrounds
   }
+  // Keep the current room and its neighbours on the GPU (~20 MB each); release the rest.
+  const live = new Map<string, Promise<(() => void) | undefined>>();
+  const sync = (id: string) => {
+    const i = rooms.findIndex((r) => r.id === id);
+    const keep = new Set([i - 1, i, i + 1].filter((k) => rooms[k]).map((k) => rooms[k].id));
+    for (const [rid, m] of live)
+      if (!keep.has(rid)) {
+        live.delete(rid);
+        void m.then((dispose) => dispose?.());
+      }
+    for (const rid of keep) if (!live.has(rid)) live.set(rid, mount(gpu, rid));
+  };
+  addEventListener("roomchange", (e) => sync((e as CustomEvent<{ id: string }>).detail.id));
+  const active = document.querySelector<HTMLElement>(".room[data-active]");
+  if (active) sync(active.id);
+}
+
+async function mount(gpu: Gpu, id: string) {
+  const room = document.getElementById(id);
+  const def = rooms.find((r) => r.id === id);
+  if (!room || !def) return;
   let img: ImageBitmap, dep: ImageBitmap;
   try {
-    [img, dep] = await Promise.all([bitmap(def.image), bitmap(DEPTH)]);
+    [img, dep] = await Promise.all([bitmap(def.image), bitmap(`/game/rooms/${id}-depth.webp`)]);
   } catch {
     return; // missing art: keep the CSS background
   }
@@ -45,19 +61,22 @@ export async function initDepth() {
     return t;
   };
 
+  const colorTex = tex(img);
+  const depthTex = tex(dep);
   const canvas = document.createElement("canvas");
   canvas.className = "depth";
   const target = surface(gpu, canvas, { size: [img.width, img.height], alphaMode: "opaque" });
   const fx = effect(gpu, depthShader, {
     set: {
-      color: tex(img),
-      depth: tex(dep),
+      color: colorTex,
+      depth: depthTex,
       samp: sampler(gpu, { magFilter: "linear", minFilter: "linear" }),
     },
   });
 
   room.prepend(canvas);
   room.dataset.depth = "";
+  const textures = [colorTex, depthTex];
 
   // DOM props and characters ride the same parallax: each gets the depth under its feet (--z).
   const probe = new OffscreenCanvas(dep.width, dep.height).getContext("2d", {
@@ -101,10 +120,21 @@ export async function initDepth() {
   };
   const wake = () => (raf ||= requestAnimationFrame(frame));
   // Only render while the room is on screen.
-  new IntersectionObserver(([e]) =>
+  const io = new IntersectionObserver(([e]) =>
     e.isIntersecting ? wake() : (cancelAnimationFrame(raf), (raf = 0)),
-  ).observe(room);
+  );
+  io.observe(room);
   addEventListener("scroll", wake, { passive: true });
   addEventListener("pointermove", wake, { passive: true });
   wake();
+  return () => {
+    io.disconnect();
+    cancelAnimationFrame(raf);
+    removeEventListener("scroll", wake);
+    removeEventListener("pointermove", wake);
+    fx.dispose();
+    textures.forEach((t) => t.destroy());
+    canvas.remove();
+    delete room.dataset.depth;
+  };
 }

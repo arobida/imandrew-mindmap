@@ -171,7 +171,17 @@ export function initBoys(world: HTMLElement) {
       // Size via scale (compositor only) instead of per-frame height changes.
       const k =
         ((room ? 0.65 * room.rect.h * (room.dad.h / 100) : 300) * (0.85 + 0.3 * f)) / BASE_H;
-      el.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-100%) scale(${k * s.face},${k})`;
+      // 2.5D: ride the room's parallax (depth.ts sets --ox/--oy). Floor depth runs ~0.45 at the
+      // back wall to ~0.86 at the front edge, so a floor point at f shifts by (depth - 0.5).
+      const el3d = room && document.getElementById(room.id);
+      const z = -0.05 + 0.41 * f;
+      const dx = el3d?.hasAttribute("data-depth")
+        ? parseFloat(el3d.style.getPropertyValue("--ox")) * z || 0
+        : 0;
+      const dy = el3d?.hasAttribute("data-depth")
+        ? parseFloat(el3d.style.getPropertyValue("--oy")) * z || 0
+        : 0;
+      el.style.transform = `translate(${p.x + dx}px,${p.y + dy}px) translate(-50%,-100%) scale(${k * s.face},${k})`;
       el.style.zIndex = String(Math.round(p.y));
       // Odometer drives the run cycle so feet don't slide at any speed.
       const moved = Number.isNaN(b.lastX) ? 0 : Math.hypot(p.x - b.lastX, p.y - b.lastY);
