@@ -105,6 +105,7 @@ async function mount(gpu: Gpu, id: string) {
 
   // The view offset comes from where the room sits on screen (scroll, mobile pan) plus the pointer.
   const cur = [0, 0];
+  const light = [0.5, 0.35];
   let raf = 0;
   const frame = () => {
     raf = 0;
@@ -117,7 +118,10 @@ async function mount(gpu: Gpu, id: string) {
     const ty = Math.max(-1, Math.min(1, py - sy * 2)) * AMOUNT * 0.6;
     cur[0] += (tx - cur[0]) * 0.12; // ease toward the target so motion stays soft
     cur[1] += (ty - cur[1]) * 0.12;
-    fx.set({ params: { off: [cur[0], cur[1]] } });
+    // Light trails the pointer (or sits up-centre on touch screens), eased like the offset.
+    light[0] += (0.5 + px * 0.45 - light[0]) * 0.1;
+    light[1] += (0.35 + py * 0.4 - light[1]) * 0.1;
+    fx.set({ params: { off: [cur[0], cur[1]], light: [light[0], light[1]] } });
     // Same shift as the shader, in room pixels: a surface at depth z moves by off * (z - 0.5).
     room.style.setProperty("--ox", `${(cur[0] * room.offsetWidth).toFixed(2)}px`);
     room.style.setProperty("--oy", `${(cur[1] * room.offsetHeight).toFixed(2)}px`);
