@@ -428,7 +428,7 @@ dialog h3 {
 
 /* parallax */
 /* Dad idle: breathing via scale, occasional tilt via rotate (separate properties, no clash). */
-.dad img {
+.dad .sheet {
   transform-origin: 50% 100%;
   animation:
     dad-breathe 4s ease-in-out infinite,
@@ -458,7 +458,7 @@ dialog h3 {
   translate: calc(var(--px, 0) * 6px) calc(var(--py, 0) * 6px);
 }
 @media (prefers-reduced-motion: reduce) {
-  .dad img {
+  .dad .sheet {
     animation: none;
   }
   .room[data-active] .prop,
@@ -473,15 +473,37 @@ dialog h3 {
   position: absolute;
   left: 0;
   top: 0;
-  aspect-ratio: 1/2;
+  height: 300px; /* BASE_H in boys.ts; on-screen size comes from transform scale */
+  transform-origin: 50% 100%;
   pointer-events: none;
   will-change: transform;
 }
-.boy img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.boy .sheet {
+  transform-origin: 50% 100%;
+  will-change: transform, translate, scale;
+}
+
+/* Sprite sheets: a one-cell window (aspect set from the image on load, main.ts) over a
+   horizontal strip of --n cells, showing cell --f. */
+.sheet {
   display: block;
+  height: 100%;
+  aspect-ratio: var(--cell, 3 / 4);
+  overflow: hidden;
+}
+.dad .sheet {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+}
+.dad .sheet img,
+.boy .sheet img {
+  width: auto;
+  max-width: none;
+  height: 100%;
+  object-fit: fill;
+  translate: calc(var(--f, 0) * -100% / var(--n, 1)) 0;
 }
 .boy.noimg {
   width: 40px;

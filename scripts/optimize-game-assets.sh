@@ -66,6 +66,24 @@ for c in "${chars[@]}"; do
   emit "$c" "$OUT/characters" "$name" 80 -trim +repage -resize "x$h"
 done
 
+# Sheets: one horizontal strip per character, equal bottom-aligned cells (frame order is read by boys.ts / house.ts).
+echo "== sheets"
+sheet() {
+  local name="$1"; shift
+  local frames=() f w=0 fw
+  for f in "$@"; do [ -f "$SRC/characters/$f.png" ] || { echo "  skip $name: missing $f.png"; return; }; frames+=("$SRC/characters/$f.png"); done
+  for f in "${frames[@]}"; do
+    fw=$(magick "$f" -trim +repage -resize x420 -format %w info:); [ "$fw" -gt "$w" ] && w=$fw
+  done
+  local args=()
+  for f in "${frames[@]}"; do args+=( \( "$f" -trim +repage -resize x420 -background none -gravity south -extent "${w}x420" \) ); done
+  magick "${args[@]}" +append -strip -quality 85 "$OUT/characters/$name-sheet.webp"
+  magick "${args[@]}" +append -strip -resize 50% -quality 85 "$OUT/characters/$name-sheet@half.webp"
+  echo "  $name-sheet: ${#frames[@]} x ${w}x420"
+}
+for b in david ethan; do sheet "$b" "$b-run1" "$b-run2" "$b-jump" "$b-crouch"; done
+sheet dad dad-about dad-projects dad-career dad-tools dad-family dad-hobbies
+
 echo
 echo "== sizes (public/game)"
 if [ -d "$OUT" ]; then

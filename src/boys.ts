@@ -1,6 +1,26 @@
 import { edges, nodes, rooms } from "./house.ts";
 
 const SPEED = 300; // world px/s
+const BASE_H = 300; // layout height of .boy (style.css); render() scales from it
+const STRIDE = 55; // world px per run frame
+const FRAME = { run: 0, jump: 2, crouch: 3 } as const; // cells in <name>-sheet.webp
+// Squash/stretch played once on entering a pose (transform, separate from scale/translate bob).
+const POSE_FX: Record<Pose, Keyframe[]> = {
+  run: [{ transform: "scale(0.94,1.08)" }, { transform: "none" }],
+  jump: [
+    { transform: "none" },
+    { transform: "scale(1.14,0.84)", offset: 0.15 },
+    { transform: "translateY(-28%) scale(0.9,1.12)", offset: 0.45, easing: "ease-in" },
+    { transform: "scale(1.12,0.88)", offset: 0.75 },
+    { transform: "none" },
+  ],
+  crouch: [
+    { transform: "none" },
+    { transform: "scale(1.1,0.86)", offset: 0.3 },
+    { transform: "scale(1.06,0.92)" },
+  ],
+};
+const POSE_MS: Record<Pose, number> = { run: 220, jump: 620, crouch: 500 };
 const byId = new Map(nodes.map((n) => [n.id, n]));
 const adj = new Map<string, string[]>();
 for (const [a, b] of edges) {
@@ -114,12 +134,26 @@ export function initBoys(world: HTMLElement) {
     const el = document.createElement("div");
     el.className = `boy boy-${name}`;
     el.dataset.boy = name;
+    const sheet = document.createElement("span");
+    sheet.className = "sheet";
+    sheet.style.setProperty("--n", "4");
     const img = document.createElement("img");
     img.alt = "";
     img.addEventListener("error", () => el.classList.add("noimg"));
-    el.append(img);
+    sheet.append(img);
+    el.append(sheet);
     world.append(el);
-    return { name, el, img };
+    return {
+      name,
+      el,
+      sheet,
+      img,
+      odo: 0,
+      lastX: NaN,
+      lastY: NaN,
+      pose: "" as Pose | "",
+      since: 0,
+    };
   });
   const rand = Math.random;
   let near = new Set<string>();
@@ -128,7 +162,8 @@ export function initBoys(world: HTMLElement) {
 
   let started = !!document.querySelector(".room[data-active]"); // pose art waits for the first roomchange
   const render = () => {
-    for (const { name, el, img } of els) {
+    for (const b of els) {
+      const { name, el, sheet, img } = b;
       const s = state[name];
       const p = pos(s);
       const room = rooms.find((r) => r.id === roomOf(s.to));
@@ -136,16 +171,43 @@ export function initBoys(world: HTMLElement) {
       const f = room
         ? Math.min(Math.max((t * 100 - room.floor.y0) / (room.floor.y1 - room.floor.y0), 0), 1)
         : 0.5;
-      el.style.height = `${(room ? 0.65 * room.rect.h * (room.dad.h / 100) : 300) * (0.85 + 0.3 * f)}px`;
-      el.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-100%) scaleX(${s.face})`;
+      // Size via scale (compositor only) instead of per-frame height changes.
+      const k =
+        ((room ? 0.65 * room.rect.h * (room.dad.h / 100) : 300) * (0.85 + 0.3 * f)) / BASE_H;
+      el.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-100%) scale(${k * s.face},${k})`;
       el.style.zIndex = String(Math.round(p.y));
-      const pose = reduced
-        ? "jump"
+      // Odometer drives the run cycle so feet don't slide at any speed.
+      const moved = Number.isNaN(b.lastX) ? 0 : Math.hypot(p.x - b.lastX, p.y - b.lastY);
+      b.lastX = p.x;
+      b.lastY = p.y;
+      if (s.pose === "run") b.odo += moved;
+      if (s.pose !== b.pose && !reduced) {
+        if (b.pose)
+          sheet.animate(POSE_FX[s.pose], {
+            duration: POSE_MS[s.pose],
+            easing: "ease-out",
+            fill: "forwards",
+          });
+        b.pose = s.pose;
+        b.since = performance.now();
+      }
+      const phase = b.odo / STRIDE;
+      // Jumps open on the crouch cell as anticipation.
+      const windup = s.pose === "jump" && performance.now() - b.since < 0.15 * POSE_MS.jump;
+      const frame = reduced
+        ? 2
         : s.pose === "run"
-          ? `run${(Math.floor(performance.now() / 120) % 2) + 1}`
-          : s.pose;
-      const src = `/game/characters/${name}-${pose}.webp`;
-      if (started && !img.src.endsWith(src)) img.src = src;
+          ? Math.floor(phase) % 2
+          : windup
+            ? 3
+            : FRAME[s.pose];
+      const lift = s.pose === "run" && !reduced ? Math.abs(Math.sin(phase * Math.PI)) : 1;
+      sheet.style.setProperty("--f", String(frame));
+      // Run bob: up mid-stride, slight squash on each footfall.
+      sheet.style.translate = `0 ${-lift * 0.04 * BASE_H * (s.pose === "run" ? 1 : 0)}px`;
+      sheet.style.scale =
+        s.pose === "run" && !reduced ? `${1 + 0.04 * (1 - lift)} ${1 - 0.05 * (1 - lift)}` : "";
+      if (started && !img.getAttribute("src")) img.src = `/game/characters/${name}-sheet.webp`;
     }
   };
   const advance = (dt: number) => {
