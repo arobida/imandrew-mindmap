@@ -1,5 +1,6 @@
 import "./style.css";
 import { initBoys } from "./boys.ts";
+import { initDepth } from "./depth.ts";
 import { goTo, initCamera } from "./camera.ts";
 import { initGlow } from "./glow.ts";
 import { initMinimap } from "./minimap.ts";
@@ -78,6 +79,7 @@ const idle = (fn: () => void) =>
     ? requestIdleCallback(fn, { timeout: 2000 })
     : setTimeout(fn, 200);
 idle(() => initBoys(world));
+idle(() => void initDepth());
 
 // Parallax: pointer position over the stage (-1..1) sets --px/--py on the active room.
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches)

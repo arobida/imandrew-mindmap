@@ -266,6 +266,19 @@ h3,
   overflow: hidden;
   background-size: 100% 100%;
 }
+/* 2.5D painting (depth.ts, ?depth): covers the CSS background, under props and characters. */
+.room > canvas.depth {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.room[data-depth][data-active] .prop,
+.room[data-depth][data-active] .dad {
+  translate: calc(var(--ox, 0px) * var(--z, 0)) calc(var(--oy, 0px) * var(--z, 0));
+}
 .room > h2 {
   position: absolute;
   left: 24px;
