@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="interactive" tabindex="0" role="img" aria-label="Web front ends"><title>Web front ends</title><style>.interactive{cursor:pointer;outline:none;transition:filter .18s,transform .18s;transform-origin:50% 90%}.interactive:hover,.interactive:focus{filter:drop-shadow(0 0 9px #ffd77a) drop-shadow(0 0 3px #fff3c4);transform:translateY(-3px)}</style><defs><filter id="felt" x="-18%" y="-18%" width="136%" height="136%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".018 .055" numOctaves="4" seed="8" result="warp"/>
+<feTurbulence type="fractalNoise" baseFrequency=".38 .7" numOctaves="3" seed="19" result="fiber"/>
+<feDisplacementMap in="SourceGraphic" in2="warp" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+<feGaussianBlur in="warp" stdDeviation=".35" result="height"/>
+<feDiffuseLighting in="height" surfaceScale="2.4" diffuseConstant=".72" lighting-color="#ffe0ad" result="diffuse"><feDistantLight azimuth="225" elevation="48"/></feDiffuseLighting>
+<feComposite in="cut" in2="diffuse" operator="arithmetic" k1="1" k2="0" k3=".42" k4="0" result="lit"/>
+<feSpecularLighting in="height" surfaceScale="1.8" specularConstant=".22" specularExponent="18" lighting-color="#fff0cf" result="specular"><feDistantLight azimuth="225" elevation="55"/></feSpecularLighting>
+<feComposite in="specular" in2="cut" operator="in" result="sheen"/>
+<feBlend in="lit" in2="sheen" mode="screen" result="relief"/>
+<feColorMatrix in="fiber" type="matrix" values=".8 0 0 0 .12  0 .65 0 0 .1  0 0 .5 0 .08  0 0 0 .16 0" result="grain"/>
+<feBlend in="relief" in2="grain" mode="soft-light" result="textured"/>
+<feComposite in="textured" in2="SourceGraphic" operator="in"/>
+</filter><filter id="shadow" x="-40%" y="-100%" width="180%" height="300%"><feGaussianBlur stdDeviation="5"/></filter><linearGradient id="wood" x2=".8" y2="1"><stop stop-color="#d99a58"/><stop offset="1" stop-color="#9a5937"/></linearGradient><linearGradient id="paper" x2=".7" y2="1"><stop stop-color="#fff4d5"/><stop offset="1" stop-color="#ddc396"/></linearGradient></defs><ellipse cx="128" cy="224" rx="82" ry="12" fill="#36251f" opacity=".25" filter="url(#shadow)"/><g filter="url(#felt)" stroke="#4b342b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M53 54h150v157H53Z" fill="#4a7180"/><path d="m203 54 14-11v157l-14 11Z" fill="#355763"/><rect x="66" y="68" width="123" height="127" fill="#aac4ba"/><path d="M67 91h121M85 81h4m10 0h4" stroke="#f7e8c3"/><path d="M80 110h77m-77 15h52m-52 15h67" stroke="#52716e"/><rect x="80" y="153" width="94" height="27" fill="#d58b58"/><path d="m91 170 15-10 13 7 18-10" fill="none" stroke="#fff0c9"/></g></svg>

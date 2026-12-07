@@ -1,0 +1,96 @@
+{
+  "room": "tools",
+  "stage": "../shared/stage.json",
+  "objects": [
+    {
+      "file": "objects/terminal.svg",
+      "floor": {
+        "x": 0.5,
+        "depth": 0.38
+      },
+      "footprint": [3, 2],
+      "screen": {
+        "x": 960.0,
+        "y": 889.4,
+        "scale": 0.84
+      },
+      "label": "Open the terminal",
+      "opens": {
+        "type": "panel",
+        "target": "terminal"
+      }
+    },
+    {
+      "file": "objects/cloud.svg",
+      "floor": {
+        "x": 0.18,
+        "depth": 0.17
+      },
+      "footprint": [2, 2],
+      "screen": {
+        "x": 370.6,
+        "y": 967.1,
+        "scale": 0.929
+      },
+      "label": "Cloudflare and AWS",
+      "opens": {
+        "type": "panel",
+        "target": "cloud"
+      }
+    },
+    {
+      "file": "objects/apple-swift.svg",
+      "floor": {
+        "x": 0.8,
+        "depth": 0.16
+      },
+      "footprint": [2, 2],
+      "screen": {
+        "x": 1513.9,
+        "y": 970.8,
+        "scale": 0.933
+      },
+      "label": "Apple and Swift",
+      "opens": {
+        "type": "panel",
+        "target": "apple"
+      }
+    },
+    {
+      "file": "objects/web.svg",
+      "floor": {
+        "x": 0.29,
+        "depth": 0.51
+      },
+      "footprint": [2, 2],
+      "screen": {
+        "x": 606.1,
+        "y": 841.3,
+        "scale": 0.786
+      },
+      "label": "Web front ends",
+      "opens": {
+        "type": "panel",
+        "target": "web"
+      }
+    },
+    {
+      "file": "objects/shell.svg",
+      "floor": {
+        "x": 0.7,
+        "depth": 0.51
+      },
+      "footprint": [2, 2],
+      "screen": {
+        "x": 1297.1,
+        "y": 841.3,
+        "scale": 0.786
+      },
+      "label": "Command line tools",
+      "opens": {
+        "type": "panel",
+        "target": "shell"
+      }
+    }
+  ]
+}

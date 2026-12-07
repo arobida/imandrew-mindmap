@@ -1,0 +1,78 @@
+{
+  "room": "career",
+  "stage": "../shared/stage.json",
+  "objects": [
+    {
+      "file": "objects/marine-keepsakes.svg",
+      "floor": {
+        "x": 0.25,
+        "depth": 0.36
+      },
+      "footprint": [3, 2],
+      "screen": {
+        "x": 512.4,
+        "y": 904.8,
+        "scale": 0.849
+      },
+      "label": "Marine Corps: 12 years, 2 tours",
+      "opens": {
+        "type": "panel",
+        "target": "marine-corps"
+      }
+    },
+    {
+      "file": "objects/recruiter-desk.svg",
+      "floor": {
+        "x": 0.48,
+        "depth": 0.32
+      },
+      "footprint": [3, 2],
+      "screen": {
+        "x": 923.9,
+        "y": 917.6,
+        "scale": 0.866
+      },
+      "label": "Technical recruiter",
+      "opens": {
+        "type": "panel",
+        "target": "recruiter"
+      }
+    },
+    {
+      "file": "objects/developer-workstation.svg",
+      "floor": {
+        "x": 0.73,
+        "depth": 0.3
+      },
+      "footprint": [3, 2],
+      "screen": {
+        "x": 1376.8,
+        "y": 924.0,
+        "scale": 0.874
+      },
+      "label": "Software developer",
+      "opens": {
+        "type": "panel",
+        "target": "developer"
+      }
+    },
+    {
+      "file": "objects/resume.svg",
+      "floor": {
+        "x": 0.34,
+        "depth": 0.02
+      },
+      "footprint": [1, 2],
+      "screen": {
+        "x": 654.0,
+        "y": 1013.6,
+        "scale": 0.992
+      },
+      "label": "Download r\u00e9sum\u00e9 PDF",
+      "opens": {
+        "type": "resume",
+        "target": "/resume.pdf"
+      }
+    }
+  ]
+}

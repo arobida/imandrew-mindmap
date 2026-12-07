@@ -1,0 +1,577 @@
+@font-face {
+  font-family: "Paytone One";
+  src: url("/fonts/PaytoneOne-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto Mono";
+  src: url("/fonts/RobotoMono%5Bwght%5D.ttf") format("truetype");
+  font-weight: 100 700;
+  font-display: swap;
+}
+
+:root {
+  --ink: #141014;
+  --paper: #fff6e4;
+  --sun: #ffd23f;
+  --mint: #3ee0a8;
+  --tang: #ff7a2f;
+  --grape: #8a5cff;
+  --pink: #ff5fa2;
+  --sky: #4cc9ff;
+  --display: "Paytone One", "Arial Black", sans-serif;
+  --mono: "Roboto Mono", ui-monospace, Menlo, monospace;
+  --line: 3px solid var(--ink);
+  --shadow: 6px 6px 0 var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--mono);
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: inherit;
+}
+.btn {
+  display: inline-block;
+  padding: 14px 24px;
+  font: 700 16px var(--mono);
+  text-decoration: none;
+  background: var(--pink);
+  color: var(--ink);
+  border: var(--line);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.btn.ghost {
+  background: var(--paper);
+}
+.btn.small {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+.big-btn {
+  font-size: clamp(16px, 2.4vw, 24px);
+  background: var(--sun);
+}
+.btn:focus-visible,
+a:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 4px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 16px;
+}
+.big {
+  font-size: clamp(28px, 3vw, 38px);
+}
+.profile b {
+  color: var(--grape);
+}
+
+.media {
+  margin: 0 0 18px;
+  border: var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--sky);
+}
+.media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.media[data-slot] {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  font-weight: 700;
+  padding: 16px;
+  text-align: center;
+}
+
+.card h3 small {
+  display: block;
+  font: 500 13px var(--mono);
+  margin-top: 6px;
+  opacity: 0.75;
+}
+.card code {
+  display: block;
+  margin: 12px 0;
+  padding: 10px 12px;
+  background: var(--ink);
+  color: var(--mint);
+  border-radius: 10px;
+  font: 500 13px var(--mono);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.card a {
+  font-weight: 700;
+}
+
+.job time {
+  display: inline-block;
+  background: var(--sun);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.badge {
+  display: inline-block;
+  background: var(--mint);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.meter {
+  position: relative;
+  height: 34px;
+  border: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.meter span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--to);
+  background: linear-gradient(90deg, var(--tang) var(--from), var(--mint) var(--from));
+}
+.meter b {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+.termcard {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.termcard header {
+  padding: 8px 14px;
+  background: var(--grape);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink);
+}
+.termcard pre {
+  margin: 0;
+  padding: 16px;
+  font: 13px/1.7 var(--mono);
+  overflow-x: auto;
+  color: var(--mint);
+}
+
+/* app shell */
+html {
+  scroll-snap-type: y mandatory;
+}
+.section-height {
+  height: 100vh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+h1,
+h2,
+h3,
+.big,
+.logo {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 0.95;
+  margin: 0 0 0.4em;
+}
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+}
+.logo {
+  font-size: 26px;
+  margin: 0;
+  padding: 4px 14px;
+  background: var(--paper);
+  border: var(--line);
+  border-radius: 999px;
+}
+#stage {
+  touch-action: pan-y; /* vertical scroll stays native; camera.ts handles horizontal drag */
+  position: fixed;
+  inset: 0;
+  overflow: clip; /* hidden is still scrollable by #fragment jumps, which shifts the camera */
+  background: var(--ink);
+}
+#world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  background: url("/game/house/master@half.webp") 0 0 / 100% 100% no-repeat;
+}
+.room {
+  position: absolute;
+  overflow: hidden;
+  background-size: 100% 100%;
+}
+.room > h2 {
+  position: absolute;
+  left: 24px;
+  top: 64px;
+  font-size: 48px;
+  color: var(--ink);
+  margin: 0;
+  opacity: 0.55;
+}
+.room img,
+dialog img.dad-img {
+  color: transparent; /* hide alt text while art is missing */
+}
+.dad,
+.prop {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.dad img,
+.prop img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  display: block;
+}
+/* dashed fallback box only when the image is missing/broken */
+.dad.noimg,
+.prop.noimg {
+  background: rgb(255 255 255 / 0.3);
+  border: 2px dashed var(--ink);
+  border-radius: 8px;
+}
+.dad.noimg:hover,
+.prop.noimg:hover {
+  background: rgb(255 210 63 / 0.6);
+}
+.dad:focus-visible,
+.prop:focus-visible,
+.mm-room:focus-visible,
+.btn:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 8px #000;
+}
+.skip,
+.sr-focus:not(:focus-within) {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.skip:focus,
+.sr-focus:focus-within {
+  z-index: 50;
+  width: auto;
+  height: auto;
+  max-height: 100vh;
+  overflow: auto;
+  clip-path: none;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 16px;
+  border: var(--line);
+}
+#rooms-list ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+}
+dialog {
+  width: min(560px, 92vw);
+  max-height: 86vh;
+  padding: 28px;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+dialog::backdrop {
+  background: rgb(20 16 20 / 0.6);
+}
+dialog h3 {
+  font-size: 28px;
+  padding-right: 48px;
+}
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+.card {
+  margin: 12px 0;
+}
+
+/* minimap */
+.minimap {
+  width: min(94vw, 1100px);
+  padding: 12px;
+  border: 0;
+  border-radius: 12px;
+}
+.minimap::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+.mm-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.mm-house {
+  position: relative;
+  width: 100%;
+  background: #e8dcc8;
+}
+.mm-house img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mm-room {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid rgb(0 0 0 / 0.35);
+  background: rgb(120 160 200 / 0.28);
+  font: inherit;
+  font-size: clamp(10px, 1.6vw, 16px);
+  cursor: pointer;
+}
+.mm-room:hover,
+.mm-room:focus-visible {
+  background: rgb(255 255 255 / 0.5);
+  outline: 2px solid currentColor;
+}
+.mm-room[aria-current] {
+  background: rgb(255 200 60 / 0.55);
+  border-width: 3px;
+}
+.mm-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.mm-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  border-radius: 50%;
+  background: #e33;
+  border: 2px solid #fff;
+}
+.mm-dot[data-who="dad"] {
+  background: #36c;
+}
+
+/* parallax */
+/* Dad idle: breathing via scale, occasional tilt via rotate (separate properties, no clash). */
+.dad img {
+  transform-origin: 50% 100%;
+  animation:
+    dad-breathe 4s ease-in-out infinite,
+    dad-tilt 11s ease-in-out infinite;
+}
+@keyframes dad-breathe {
+  50% {
+    scale: 1.015;
+  }
+}
+@keyframes dad-tilt {
+  0%,
+  88%,
+  100% {
+    rotate: 0deg;
+  }
+  94% {
+    rotate: -1.5deg;
+  }
+}
+/* Pointer offset (--px/--py, -1..1) set by main.ts on the active room; `.boy` is a future sprite class. */
+.room[data-active] .prop,
+.room[data-active] .dad {
+  translate: calc(var(--px, 0) * 3px) calc(var(--py, 0) * 3px);
+}
+.room[data-active] .boy {
+  translate: calc(var(--px, 0) * 6px) calc(var(--py, 0) * 6px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dad img {
+    animation: none;
+  }
+  .room[data-active] .prop,
+  .room[data-active] .dad,
+  .room[data-active] .boy {
+    translate: none;
+  }
+}
+
+/* boys */
+.boy {
+  position: absolute;
+  left: 0;
+  top: 0;
+  aspect-ratio: 1/2;
+  pointer-events: none;
+  will-change: transform;
+}
+.boy img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.boy.noimg {
+  width: 40px;
+  height: 40px !important;
+  aspect-ratio: auto;
+  border-radius: 50%;
+  background: #e8a33d;
+}
+.boy-ethan.noimg {
+  background: #4a9bd9;
+}
+.boy.noimg img {
+  display: none;
+}
+
+/* mobile: map is the main nav */
+@media (max-width: 899px) {
+  body[data-hero] #map-btn {
+    position: fixed;
+    left: 50%;
+    bottom: max(28px, env(safe-area-inset-bottom));
+    translate: -50% 0;
+    padding: 16px 32px;
+    font-size: 0;
+    background: var(--sun);
+    z-index: 11;
+  }
+  body[data-hero] #map-btn::after {
+    content: "Pick a room";
+    font-size: 20px;
+  }
+  .bar {
+    padding: 8px 12px;
+  }
+  .logo {
+    font-size: 20px;
+  }
+  dialog {
+    width: 96vw;
+    max-height: 92vh;
+    padding: 18px;
+    border-radius: 18px;
+  }
+  dialog h3 {
+    font-size: 22px;
+  }
+  .room > h2 {
+    display: none; /* room is wider than the screen; the title would be cropped */
+  }
+}
+
+/* glow */
+.glow-css .prop:hover,
+.glow-css .prop:focus-visible {
+  box-shadow: 0 0 22px 6px rgb(255 184 71 / 0.65);
+  filter: drop-shadow(0 0 10px rgb(255 184 71 / 0.8));
+}
+
+/* framed photos: the hotspot box already matches the photos' aspect ratios (house.ts) */
+.frames {
+  display: flex;
+  height: 100%;
+}
+.frames .frame {
+  height: 100%;
+  flex: none;
+  box-sizing: border-box;
+  padding: 3px;
+  background: #f3e6c8; /* mat */
+  border: 7px solid #7a4a22;
+  border-image: linear-gradient(135deg, #a8703a, #6b3f1c 45%, #9a6433) 1;
+  box-shadow: 0 6px 10px rgb(0 0 0 / 0.45);
+}
+.frames .frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.photo-strip img {
+  height: min(10rem, 30vh);
+  width: auto; /* width/height attrs keep each frame at its photo's aspect ratio */
+  max-width: 100%;
+  object-fit: contain;
+  border: 6px solid #f3e6c8;
+  outline: 3px solid #7a4a22;
+  border-radius: 2px;
+}

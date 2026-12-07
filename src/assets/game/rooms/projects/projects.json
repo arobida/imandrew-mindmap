@@ -1,0 +1,96 @@
+{
+  "room": "projects",
+  "stage": "../shared/stage.json",
+  "objects": [
+    {
+      "file": "objects/workbench.svg",
+      "floor": {
+        "x": 0.5,
+        "depth": 0.42
+      },
+      "footprint": [6, 2],
+      "screen": {
+        "x": 960.0,
+        "y": 876.2,
+        "scale": 0.824
+      },
+      "label": "Project workbench",
+      "opens": {
+        "type": "panel",
+        "target": "projects"
+      }
+    },
+    {
+      "file": "objects/smcli.svg",
+      "floor": {
+        "x": 0.24,
+        "depth": 0.12
+      },
+      "footprint": [1, 1],
+      "screen": {
+        "x": 472.0,
+        "y": 993.2,
+        "scale": 0.95
+      },
+      "label": "smcli on GitHub",
+      "opens": {
+        "type": "url",
+        "target": "https://github.com/arobida/smcli"
+      }
+    },
+    {
+      "file": "objects/swift-pass.svg",
+      "floor": {
+        "x": 0.39,
+        "depth": 0.14
+      },
+      "footprint": [1, 1],
+      "screen": {
+        "x": 754.3,
+        "y": 985.4,
+        "scale": 0.941
+      },
+      "label": "swift-pass on GitHub",
+      "opens": {
+        "type": "url",
+        "target": "https://github.com/arobida/swift-pass"
+      }
+    },
+    {
+      "file": "objects/dibs.svg",
+      "floor": {
+        "x": 0.62,
+        "depth": 0.13
+      },
+      "footprint": [1, 1],
+      "screen": {
+        "x": 1184.8,
+        "y": 989.3,
+        "scale": 0.945
+      },
+      "label": "dibs on GitHub",
+      "opens": {
+        "type": "url",
+        "target": "https://github.com/arobida/dibs"
+      }
+    },
+    {
+      "file": "objects/llmate.svg",
+      "floor": {
+        "x": 0.77,
+        "depth": 0.12
+      },
+      "footprint": [1, 1],
+      "screen": {
+        "x": 1466.7,
+        "y": 993.2,
+        "scale": 0.95
+      },
+      "label": "llmate on GitHub",
+      "opens": {
+        "type": "url",
+        "target": "https://github.com/arobida/llmate"
+      }
+    }
+  ]
+}

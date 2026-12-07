@@ -1,0 +1,500 @@
+{
+  "version": 1,
+  "page": {
+    "title": "Andrew Robida, solo developer in Israel",
+    "route": "/",
+    "description": "Andrew Robida is a solo developer, Marine veteran and dad in Israel. See his open source tools, career, stack and family life, then get in touch."
+  },
+  "architecture": {
+    "contract": "This page helps clients, recruiters and fellow developers decide whether Andrew is the right developer to talk to, and leads them to email him.",
+    "mode": "read_understand",
+    "novelty": "medium",
+    "grid": "12-column grid, max width 1440px, gutter token clamp(1.25rem,4vw,4rem), column gap 24px. Compact (<640px) uses 4 columns, medium (640-1024px) uses 8.",
+    "signatureRule": "From the obvia hero: one wordmark in display type spans about 90% of the content width on a single line, and a square-cornered media rectangle sits on top of its first letter. The rectangle covers about 16% of the width, its top is 30% above the cap height, and it ends 30% above the baseline. The footer repeats the wordmark at full width in #2A2A2A with the lime @.",
+    "rhythm": "Light hero, light statement with stats, dark manifesto, dark tools grid, light career rows, dark stack panels, light family pair, light hobby cards, lime contact band, dark footer. Every section opens with an 'NN/ LABEL' mono label, except the hero and contact."
+  },
+  "navigation": [
+    {
+      "label": "Tools",
+      "target": "#tools"
+    },
+    {
+      "label": "Career",
+      "target": "#career"
+    },
+    {
+      "label": "Stack",
+      "target": "#stack"
+    },
+    {
+      "label": "Life",
+      "target": "#family"
+    },
+    {
+      "label": "Contact",
+      "target": "#contact"
+    }
+  ],
+  "navigationDesign": {
+    "layoutCase": "reference-navigation",
+    "layout": "From obvia-01-hero: a fixed 64px black bar. The '@THEAFR' Paytone wordmark (with a lime @) sits at the left gutter. Five uppercase Roboto Mono 700 links sit at the right with 40px gaps. No CTA button in the bar.",
+    "behavior": [
+      "Each link scrolls natively to its section anchor, with scroll-margin-top 80px",
+      "The current section's link gets a lime 2px underline, tracked by IntersectionObserver",
+      "On hover or focus, the underline wipes in from the left over 180ms",
+      "On compact screens a two-line hamburger button (aria-expanded, aria-controls) opens a full-screen black panel with large Paytone links staggered 60ms. Escape or a link click closes it and returns focus to the button"
+    ],
+    "transformation": {
+      "compact": "Wordmark plus the two-line hamburger at 56px height, as in the obvia mobile image. Links move into the overlay.",
+      "medium": "Wordmark plus links at 24px gaps.",
+      "expanded": "Wordmark plus links at 40px gaps."
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "layoutFamily": "hero",
+      "layoutCases": ["obvia-01-hero"],
+      "referenceDirectionId": "obvia-01-hero",
+      "purpose": "Introduce Andrew with a monumental name and his portrait.",
+      "userQuestion": "Who is this?",
+      "stage": "orient",
+      "dependencies": [],
+      "evidence": ["src/content.ts about island: @theafr, solo developer in Israel"],
+      "copy": {
+        "heading": "ANDREW",
+        "body": [
+          "Solo developer in Israel. I build web apps, cloud services and native Apple software."
+        ],
+        "callsToAction": []
+      },
+      "layout": "Reference is 1506x1045. The nav takes 6% of the height. The wordmark 'ANDREW' is h1 at display scale on one line, spans x 5-95%, its cap box sits at y 40-63%, and it is vertically centred. The portrait /art/developer-avatar.png sits in a square-cornered rectangle at x 8.5-24.5% and y 28-57%, on top of the 'A' (z-index above the type). The supporting line is mono body, max 36ch, at the left gutter at y 74%. The section is 100svh tall. Mobile reference is 768x2048: the wordmark spans 88% of the width centred at 50% height, the portrait (40% width) overlaps its first letter from above, and the supporting line sits 48px below the wordmark.",
+      "motion": {
+        "purpose": "spatial_continuity",
+        "trigger": "load",
+        "behavior": "The wordmark letters rise translateY(100%) to 0 inside an overflow-hidden line mask, staggered 40ms per letter (240ms cap). After 200ms the portrait reveals upward from inset(100% 0 0 0) to inset(0) on its frame, and the inner img scales 1.06 to 1. The supporting line fades and rises 16px after that.",
+        "durationMs": 750,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "reducedMotion": "All elements render in their final state with no animation."
+      },
+      "componentNeeds": [],
+      "assetNeeds": ["developer_avatar"],
+      "transformation": {
+        "compact": "The wordmark is fitted to the width. The portrait keeps its overlap at 40% width. The supporting line moves below the wordmark.",
+        "medium": "Same overlap. Wordmark at 92% width.",
+        "expanded": "Reference geometry as specified."
+      }
+    },
+    {
+      "id": "about",
+      "layoutFamily": "about",
+      "layoutCases": ["obvia-07-about"],
+      "referenceDirectionId": "obvia-07-about",
+      "purpose": "State who Andrew is and back it with four real numbers.",
+      "userQuestion": "What does he do and what has he done?",
+      "stage": "qualify",
+      "dependencies": ["hero"],
+      "evidence": [
+        "12 years in the Marine Corps, 2 combat tours",
+        "4 open source CLI tools",
+        "2,000+ broken URLs repaired",
+        "Lighthouse 55 → 84"
+      ],
+      "copy": {
+        "eyebrow": "01/ ABOUT",
+        "heading": "I'M ANDREW, A SOLO DEVELOPER, MARINE VETERAN AND DAD. I TURN TANGLED PROBLEMS INTO TOOLS PEOPLE CAN ACTUALLY USE.",
+        "body": [
+          "12 | YEARS IN THE MARINE CORPS",
+          "04 | OPEN SOURCE TOOLS",
+          "2,000+ | BROKEN URLS REPAIRED",
+          "55 → 84 | LIGHTHOUSE PERFORMANCE"
+        ],
+        "callsToAction": []
+      },
+      "layout": "Reference is 1824x862. The label sits at y 5%. The statement is h2 in uppercase at x 3-45%, y 17-55%, in 6 lines (about 30ch each), with the right half left empty. A 4-column stats row sits at y 75-87%, each column 25% wide, with the numeral at h1 and a muted mono caption 12px below it. The section height is about 0.47 of its width. Mobile: label, a 7-line statement, then the stats stacked in one column with 64px between them.",
+      "motion": {
+        "purpose": "explanation",
+        "trigger": "scroll_enter",
+        "behavior": "Rise reveal: statement lines, then the 4 stats, translateY 24px to 0 with opacity, staggered 80ms (240ms cap). Run once.",
+        "durationMs": 550,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "reducedMotion": "Shown immediately."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Stats stack into a single column in the same order.",
+        "medium": "Stats in a 2x2 grid.",
+        "expanded": "Stats in one row of 4."
+      }
+    },
+    {
+      "id": "manifesto",
+      "layoutFamily": "about",
+      "layoutCases": ["obvia-02-manifesto"],
+      "referenceDirectionId": "obvia-02-manifesto",
+      "purpose": "State Andrew's working philosophy.",
+      "userQuestion": "How does he work?",
+      "stage": "explain",
+      "dependencies": ["about"],
+      "evidence": ["site copy: small systems, fast interfaces, first sketch to deployment"],
+      "copy": {
+        "eyebrow": "02/ HOW I WORK",
+        "heading": "I LIKE SMALL SYSTEMS, FAST INTERFACES AND SOFTWARE THAT EARNS ITS PLACE IN YOUR DAY. I HANDLE THE WORK FROM FIRST SKETCH TO DEPLOYMENT.",
+        "body": ["SMALL SYSTEMS. FAST INTERFACES.", "FIRST SKETCH TO DEPLOYMENT."],
+        "callsToAction": []
+      },
+      "layout": "Reference is 1681x940, on a dark band. The label (lime digits) sits at y 16%. The statement is h1 in uppercase across x 4-96%, y 24-52%, in 4 lines. A #2A2A2A hairline at y 59% runs the full content width. Two mono captions sit at y 64%, one left-aligned and one right-aligned. Drop the reference's logo marquee: there are no client logos, so the band ends after the captions. The /art/glitch-to-glory.png image is not placed here because the reference has no media; it moves to the tools section. Mobile: 9-line statement, hairline, then the captions stacked.",
+      "motion": {
+        "purpose": "explanation",
+        "trigger": "scroll_enter",
+        "behavior": "Rise reveal of the statement lines at 80ms stagger. The hairline scales on the x axis from 0 to 1 at the left origin over 600ms. Captions fade in. Run once.",
+        "durationMs": 600,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "reducedMotion": "Shown immediately."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "The statement wraps to about 9 lines. Captions stack.",
+        "medium": "6 lines.",
+        "expanded": "4 lines, as in the reference."
+      }
+    },
+    {
+      "id": "tools",
+      "layoutFamily": "social_proof",
+      "layoutCases": ["obvia-10-clients"],
+      "referenceDirectionId": "obvia-10-clients",
+      "purpose": "Show the four open source CLI tools with real commands and links.",
+      "userQuestion": "What has he built that I can inspect?",
+      "stage": "prove",
+      "dependencies": ["manifesto"],
+      "evidence": ["github.com/arobida/smcli, swift-pass, dibs, llmate"],
+      "copy": {
+        "eyebrow": "03/ OPEN SOURCE",
+        "heading": "FOUR COMMAND-LINE TOOLS",
+        "body": [
+          "SMCLI | RUST, SQLITE, ON-DEVICE AI | $ smcli search \"cloudflare deploy\" --semantic | Searches your shell history with the context native history misses: directory, duration, exit code and session. Keyword and semantic ranking both run on your Mac.",
+          "SWIFT-PASS | SWIFT, APPLE KEYCHAIN | $ swift-pass list --scope prod | Stores and retrieves secrets from the Apple Keychain, sorted into scopes. Includes an interactive interface and a doctor command for diagnostics.",
+          "DIBS | TYPESCRIPT, CLI AND MCP | $ dibs claim task-14 --agent worker | A shared task store for coding agents. Agents claim work and track blockers through a store that lives in the project.",
+          "LLMATE | DENO, PUBLISHED ON JSR | $ llmate . --copy | Turns a codebase into context you can paste into an LLM.",
+          "All open source on GitHub."
+        ],
+        "callsToAction": [
+          {
+            "label": "View smcli on GitHub →",
+            "target": "https://github.com/arobida/smcli"
+          },
+          {
+            "label": "View swift-pass on GitHub →",
+            "target": "https://github.com/arobida/swift-pass"
+          },
+          {
+            "label": "View dibs on GitHub →",
+            "target": "https://github.com/arobida/dibs"
+          },
+          {
+            "label": "View llmate on GitHub →",
+            "target": "https://github.com/arobida/llmate"
+          }
+        ]
+      },
+      "layout": "Reference is 2000x764, on a dark band. The h1 heading sits at the left (x 3-52%, y 16-26%) and the label sits right-aligned on the same baseline. Below it is a 2x2 grid of linked cards (the reference has 4x2 cells; with 4 items, 2x2 gives each card room for its command and description), x 3-97%, y 34-90%. Cells are separated by 1px #2A2A2A borders and each card is a full anchor. Each card holds: the name in h3 uppercase, a muted mono stack caption, the command on a #161616 strip, the description in body, and the link text. Hover or focus sets the cell background to #161616 (as in the reference's highlighted cell), turns the top rule lime and shifts the title 4px. Below the grid, /art/glitch-to-glory.png sits as a 16:9 square-cornered strip at full width, captioned 'From Glitch to Glory'. Mobile: one column of cards.",
+      "motion": {
+        "purpose": "explanation",
+        "trigger": "scroll_enter",
+        "behavior": "Slide reveal: cards translateX 32px to 0 with opacity, staggered 70ms. The image uses the media reveal through its frame. Each runs once.",
+        "durationMs": 500,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "reducedMotion": "Shown immediately. Hover changes only color."
+      },
+      "componentNeeds": [],
+      "assetNeeds": ["glitch_to_glory"],
+      "transformation": {
+        "compact": "1 column of cards. The label moves above the heading.",
+        "medium": "2 columns.",
+        "expanded": "2x2 grid with the label right-aligned."
+      }
+    },
+    {
+      "id": "career",
+      "layoutFamily": "feature",
+      "layoutCases": ["creatiie-04-services"],
+      "referenceDirectionId": "creatiie-04-services",
+      "purpose": "Show the career path with verified outcomes and the résumé.",
+      "userQuestion": "What is his experience?",
+      "stage": "prove",
+      "dependencies": ["tools"],
+      "evidence": [
+        "ADZZ: 30+ domains, 200,000+ subscribers",
+        "Freelance: Lighthouse 55 → 84, 2,000+ URLs",
+        "KES: yearly system cost cut from $30,000 to under $20,000",
+        "USMC: 12 years, 2 combat tours"
+      ],
+      "copy": {
+        "eyebrow": "04/ CAREER",
+        "heading": "MARINE, RECRUITER, DEVELOPER",
+        "body": [
+          "Twelve years in the Marine Corps, then recruiting, then software.",
+          "2023–2024 | Product engineer, ADZZ | Built event-driven systems across Cloudflare and AWS, joining subscriber capture, validation, geolocation, and real-time updates. | 30+ domains, 200,000+ subscribers",
+          "2019–present | Freelance web developer | Performance, automation and front-end work. I repaired more than 2,000 broken URLs on one site and raised another's Lighthouse performance score from 55 to 84. | meter 55 → 84",
+          "2017–2018 | Front-end developer, Lendit | Built the responsive front end for a peer-to-peer rental platform and worked with senior engineers to connect it to the API.",
+          "2016–2019 | Technical recruiter, KES Recruiting | Recruited for defense and engineering roles and brought in a new applicant tracking system. | Yearly system cost cut from $30,000 to under $20,000",
+          "2004–2016 | U.S. Marine Corps | Logistics, management and recruiting, with combat tours in Afghanistan and Iraq. | 12 years, 2 combat tours"
+        ],
+        "callsToAction": [
+          {
+            "label": "Download résumé (PDF)",
+            "target": "/andrew-robida-resume.pdf"
+          }
+        ]
+      },
+      "layout": "Reference is 1505x1045. The centred heading block sits at y 12-27%. Below it, 5 stacked full-width rows span x 18-82%, each about 11% of the height with 12px gaps. Render the rows in the brand language: white surface, 1px #E4E4E4 top rule, radius 0, no colored fills, and none of the reference's doodles or icons. Row columns: the mono period at the left (in the reference icon slot, 12%), role in h3 (38%), a vertical #E4E4E4 divider, description plus outcome badge (pill radius, #F2F2F2) or the Lighthouse meter (50%). Keep the aria meter label 'Lighthouse performance score improved from 55 to 84'. Center the heading and subcopy as in the reference. A secondary button for the résumé is centred below the rows. Mobile reference: rows become stacked blocks with the role on top and the description below, full width.",
+      "motion": {
+        "purpose": "explanation",
+        "trigger": "scroll_enter",
+        "behavior": "Slide reveal per row, staggered 70ms (240ms cap). When its row enters, the meter bar fills from 55% to 84% width over 700ms. Runs once.",
+        "durationMs": 500,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "reducedMotion": "Rows shown immediately and the meter set at 84% statically."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Rows stack internally: period, role, description, outcome.",
+        "medium": "Two internal columns: role over period, then the description.",
+        "expanded": "Three internal columns."
+      }
+    },
+    {
+      "id": "stack",
+      "layoutFamily": "about",
+      "layoutCases": ["cipher-security-02-about"],
+      "referenceDirectionId": "cipher-security-02-about",
+      "purpose": "Show the tools and platforms Andrew builds with.",
+      "userQuestion": "Does his stack fit my project?",
+      "stage": "evaluate",
+      "dependencies": ["career"],
+      "evidence": ["content.ts stack terminal card"],
+      "copy": {
+        "eyebrow": "05/ STACK",
+        "heading": "WHAT I BUILD WITH",
+        "body": [
+          "Mostly TypeScript and Swift, on Cloudflare, AWS and Apple platforms.",
+          "andrew@palace › stack --summary | edge    Cloudflare Workers, Hono, AWS Lambda, SST, Redis | apple   Swift, SwiftUI, Core ML | web     React, Next.js, Astro, TypeScript | shell   Bun, Deno, Bash, custom CLIs",
+          "CLOUD SERVICES | Event-driven services, caching, and automation that removes repetitive work.",
+          "APPLE PLATFORMS | Native iOS and macOS apps. On-device intelligence is the part that interests me most.",
+          "WEB FRONT ENDS | I treat page speed as a design decision as much as an engineering one.",
+          "COMMAND LINE | If something interrupts me often enough, I build a small tool for it."
+        ],
+        "callsToAction": []
+      },
+      "layout": "Reference is 1505x1045, on a dark band. Top area (y 13-50%): label plus h1 heading and subcopy at the left (x 2-45%). The right half (x 55-97%) holds the terminal panel, a native <pre> on #161616 with a mono header row; it replaces the reference's shield graphic. Middle area (y 54-86%): the reference's two bordered panels become four capability panels in a 4-column row (2x2 on medium screens), each with a 1px #2A2A2A border, an h3 uppercase title, a body line and a short lime rule at the bottom as in the reference. Drop the reference's icon strip, since the brand has no icons. Mobile: heading, terminal, then the panels stacked.",
+      "motion": {
+        "purpose": "explanation",
+        "trigger": "scroll_enter",
+        "behavior": "Terminal lines rise reveal, staggered 80ms. Panels slide reveal, staggered 70ms. Each runs once.",
+        "durationMs": 550,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "reducedMotion": "Shown immediately."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "The terminal scrolls horizontally inside its own box, with no page overflow. Panels in 1 column.",
+        "medium": "Terminal below the heading. Panels in 2x2.",
+        "expanded": "Heading and terminal side by side. Panels in a 4-column row."
+      }
+    },
+    {
+      "id": "family",
+      "layoutFamily": "feature",
+      "layoutCases": ["ollef-05-work"],
+      "referenceDirectionId": "ollef-05-work",
+      "purpose": "Show the person behind the work.",
+      "userQuestion": "Who is he outside work?",
+      "stage": "continue",
+      "dependencies": ["stack"],
+      "evidence": ["content.ts family island"],
+      "copy": {
+        "eyebrow": "06/ FAMILY",
+        "heading": "DAD TO DAVID, ETHAN AND ZOE",
+        "body": [
+          "Husband to Yafit. Family is the center everything else circles around.",
+          "A father and baby | Family first",
+          "Two boys on a park bench | David and Ethan"
+        ],
+        "callsToAction": []
+      },
+      "layout": "Reference is 1469x1071. The header row sits at y 6-13%: h1 heading at the left (x 3-38%), a 2-line body block at x 50-66%, and nothing at the right (no projects link). Two equal square images sit at x 3.5-49% and 51-96.5%, y 18-81%, with square corners: /art/father-and-baby.png and /art/boys-on-bench.png. Captions sit at y 83-89%: h3 title plus muted mono line. Mobile (derived): the header stacks, then each 1:1 image is shown at full width with its caption.",
+      "motion": {
+        "purpose": "spatial_continuity",
+        "trigger": "scroll_enter",
+        "behavior": "Media reveal: each image unclips from the bottom with the inner img scaling 1.06 to 1, the second 100ms after the first. Captions rise. Runs once.",
+        "durationMs": 700,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "reducedMotion": "Images shown immediately."
+      },
+      "componentNeeds": [],
+      "assetNeeds": ["father_and_baby", "boys_on_bench"],
+      "transformation": {
+        "compact": "One column. Images 1:1 at full width.",
+        "medium": "Two columns with the header stacked.",
+        "expanded": "Reference geometry."
+      }
+    },
+    {
+      "id": "hobbies",
+      "layoutFamily": "feature",
+      "layoutCases": ["saleunion-04-services"],
+      "referenceDirectionId": "saleunion-04-services",
+      "purpose": "Show what keeps him sharp.",
+      "userQuestion": "What else drives him?",
+      "stage": "continue",
+      "dependencies": ["family"],
+      "evidence": ["content.ts hobbies island"],
+      "copy": {
+        "eyebrow": "07/ OUTSIDE THE EDITOR",
+        "heading": "FITNESS, TRAVEL, MOVIES AND GAMES",
+        "body": [
+          "FITNESS | Training resets my head and builds discipline that carries into everything else.",
+          "TRAVEL | Time around the water and family trips are always welcome. New places change how I see things.",
+          "MOVIES AND GAMES | Movies, games, good food and an idea to tinker with. Not every interest needs a deliverable."
+        ],
+        "callsToAction": []
+      },
+      "layout": "Reference is 1505x1045. The label and a 2-line h1 heading sit at the left (x 6-45%, y 10-28%). Previous and next square buttons sit at the right (x 85-94%), drawn as brand secondary buttons with radius 0. A horizontal scroll-snap row of 3 media cards (each about 29% wide, 3:4 tall, at y 33-92%) extends past the right edge. Each card is a square-cornered image with a mono pill label at the bottom-left ('01 / FITNESS') and a white panel below with an h3 and body text. Images: fitness uses /art/developer-at-desk.png, travel uses /art/islands/hobbies.png, and movies uses /art/movie-night.png. Native overflow-x scroll; the buttons scroll by one card and are disabled at each end. Mobile reference: one card at 87% width with the next card peeking, and the buttons below.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "scroll_enter",
+        "behavior": "Media reveal on each card image as the row enters, staggered 80ms. The buttons use 180ms color inversion and smooth scrollBy (instant under reduced motion). The reveal runs once.",
+        "durationMs": 700,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "reducedMotion": "Images shown immediately. Scrolling is instant."
+      },
+      "componentNeeds": [],
+      "assetNeeds": ["developer_at_desk", "travel_island", "movie_night"],
+      "transformation": {
+        "compact": "One card at 87% width with snap. Buttons below the cards.",
+        "medium": "Two cards visible.",
+        "expanded": "Three cards with the overflow peek."
+      }
+    },
+    {
+      "id": "contact",
+      "layoutFamily": "cta",
+      "layoutCases": ["obvia-12-contact"],
+      "referenceDirectionId": "obvia-12-contact",
+      "purpose": "Convert the visit into an email.",
+      "userQuestion": "How do I reach him?",
+      "stage": "act",
+      "dependencies": ["hobbies"],
+      "evidence": ["afrobida@gmail.com", "/andrew-robida-resume.pdf"],
+      "copy": {
+        "eyebrow": "● OPEN TO NEW WORK",
+        "heading": "WANT TO TALK?",
+        "body": ["afrobida@gmail.com"],
+        "callsToAction": [
+          {
+            "label": "Email me ↗",
+            "target": "mailto:afrobida@gmail.com"
+          },
+          {
+            "label": "Read my résumé",
+            "target": "/andrew-robida-resume.pdf"
+          }
+        ]
+      },
+      "layout": "Reference is 1787x880, on a full-bleed lime #C8F31D band with black ink. This is the brand's one recurring accent section; it deviates from the 'dark contact' surface note to match the reference. The mono label sits at y 17%. The display heading spans x 3-97% on one line at y 30-50%. A 1.5px black hairline runs at y 59%. Below it: a black primary-on-lime button 'Email me ↗' (a black fill variant because the background is lime) at the left at y 64-70%, and at the right the underlined email link in h3, with the 'Read my résumé' text link under it. Mobile: label, a 2-line heading, the rule, the button at full width, then the email and résumé link stacked.",
+      "motion": {
+        "purpose": "spatial_continuity",
+        "trigger": "scroll_enter",
+        "behavior": "The heading letters rise from a line mask (the same vocabulary as the hero), then the rule scales on the x axis and the actions fade in. Runs once.",
+        "durationMs": 700,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "reducedMotion": "Shown immediately."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "The heading wraps to 2 lines and the actions stack.",
+        "medium": "One-line heading at h1 size. Actions in a row.",
+        "expanded": "Reference geometry."
+      }
+    },
+    {
+      "id": "footer",
+      "layoutFamily": "footer",
+      "layoutCases": ["obvia-13-footer"],
+      "referenceDirectionId": "obvia-13-footer",
+      "purpose": "Close the page with links back to sections and a wordmark echo.",
+      "userQuestion": "Where else can I go?",
+      "stage": "continue",
+      "dependencies": ["contact"],
+      "evidence": [],
+      "copy": {
+        "heading": "@THEAFR",
+        "body": [
+          "Solo developer in Israel. Web apps, cloud services and native Apple software.",
+          "EXPLORE: Tools, Career, Stack, Life, Contact",
+          "ELSEWHERE: GitHub ↗",
+          "CONTACT: afrobida@gmail.com",
+          "© 2026 ANDREW ROBIDA",
+          "BACK TO TOP ↑"
+        ],
+        "callsToAction": [
+          {
+            "label": "GitHub ↗",
+            "target": "https://github.com/arobida"
+          },
+          {
+            "label": "Back to top ↑",
+            "target": "#top"
+          }
+        ]
+      },
+      "layout": "Reference is 1505x1045, on a dark band. The wordmark plus a 3-line muted bio sit at x 3-30%, y 12-26%. Three link columns sit at x 60-97%. A giant #2A2A2A display wordmark '@THEAFR' with a lime @ spans x 3-97% at y 60-84%. A hairline at y 89%, then a mono bottom bar of 3 items spaced across the width. Mobile: stacked columns, the wordmark fitted to width, the bottom bar stacked.",
+      "motion": {
+        "purpose": "none",
+        "trigger": "none",
+        "behavior": "Static apart from link hover underlines.",
+        "durationMs": 0,
+        "easing": "linear",
+        "reducedMotion": "No change."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Everything stacks. The wordmark fits the width.",
+        "medium": "Bio above, links in 3 columns.",
+        "expanded": "Reference geometry."
+      }
+    }
+  ],
+  "responsive": [
+    "Breakpoints: compact <640px, medium 640-1023px, expanded ≥1024px.",
+    "Display type uses the clamp token and is fitted so it never overflows horizontally.",
+    "No horizontal page scroll. Only the hobbies row and the terminal scroll inside their own boxes.",
+    "The tap target size is at least 44px."
+  ],
+  "interactions": [
+    "Mobile menu disclosure with aria-expanded and focus return",
+    "The active nav link is tracked on scroll",
+    "Tool and career cards are full links with hover and focus states",
+    "The hobbies carousel buttons scroll by one card and are disabled at the ends",
+    "Buttons invert their colors on hover and translate 1px on press",
+    "Focus-visible shows a 2px lime outline with 3px offset, with a black inner edge on light surfaces"
+  ],
+  "acceptanceCriteria": [
+    "The 3D island map, fluid canvas, HUD and day/night toggle are removed from the render path. The page is a linear semantic document with header, main sections and footer.",
+    "All copy, numbers and links match src/content.ts exactly, including the email and résumé.",
+    "Paytone One and Roboto Mono load: document.fonts.check passes for both.",
+    "The hero wordmark has the portrait overlapping its first letter, and the hero animates on load.",
+    "At least the about, tools, career and family sections reveal once on scroll without flicker, and do not replay after rapid scrolling or a reload mid-page.",
+    "Under reduced motion all content is immediately visible.",
+    "Accent use is limited to label digits, the @, the primary button, focus, active nav, the card hover rule and the contact band.",
+    "The Lighthouse meter keeps its aria label.",
+    "vp check and vp build pass. No horizontal overflow at 360px, 768px or 1440px."
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "room": "about",
+  "stage": "../shared/stage.json",
+  "objects": [
+    {
+      "file": "objects/desk.svg",
+      "screen": {
+        "x": 1615,
+        "y": 565,
+        "scale": 0.68
+      },
+      "label": "The developer desk",
+      "opens": {
+        "type": "panel",
+        "target": "about"
+      },
+      "wall": "back",
+      "position": {
+        "x": 0.8411,
+        "y": 0.5231
+      },
+      "hotspot": true
+    },
+    {
+      "file": "objects/storybook.svg",
+      "floor": {
+        "x": 0.46,
+        "depth": 0.39
+      },
+      "footprint": [2, 2],
+      "screen": {
+        "x": 891.3,
+        "y": 844.0,
+        "scale": 0.836
+      },
+      "label": "From Glitch to Glory",
+      "opens": {
+        "type": "panel",
+        "target": "story"
+      }
+    },
+    {
+      "file": "objects/envelope.svg",
+      "floor": {
+        "x": 0.79,
+        "depth": 0.28
+      },
+      "footprint": [1, 1],
+      "screen": {
+        "x": 1474.6,
+        "y": 888.0,
+        "scale": 0.882
+      },
+      "label": "Email Andrew",
+      "opens": {
+        "type": "email",
+        "target": "afrobida@gmail.com"
+      }
+    },
+    {
+      "file": "objects/resume.svg",
+      "floor": {
+        "x": 0.83,
+        "depth": 0.1
+      },
+      "footprint": [1, 2],
+      "screen": {
+        "x": 1576.4,
+        "y": 960.0,
+        "scale": 0.958
+      },
+      "label": "Read r\u00e9sum\u00e9",
+      "opens": {
+        "type": "resume",
+        "target": "/resume.pdf"
+      }
+    },
+    {
+      "file": "objects/nameplate.svg",
+      "floor": {
+        "x": 0.69,
+        "depth": 0.12
+      },
+      "footprint": [2, 1],
+      "screen": {
+        "x": 1312.9,
+        "y": 952.0,
+        "scale": 0.95
+      },
+      "label": "@theafr",
+      "opens": {
+        "type": "profile",
+        "target": "@theafr"
+      }
+    }
+  ]
+}

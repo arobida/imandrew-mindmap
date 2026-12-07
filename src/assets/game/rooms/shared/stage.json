@@ -1,0 +1,117 @@
+{
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "camera": {
+    "view": "front-facing 2.5D miniature theater",
+    "downAngleDegrees": 12
+  },
+  "floor": {
+    "frontEdgeY": 1000,
+    "backEdgeY": 600,
+    "frontLeftX": 0,
+    "frontRightX": 1920,
+    "backLeftX": 260,
+    "backRightX": 1660
+  },
+  "roomOverrides": {
+    "about": {
+      "canvas": {
+        "width": 1920,
+        "height": 1080
+      },
+      "floor": {
+        "frontEdgeY": 1000,
+        "backEdgeY": 600,
+        "frontLeftX": 0,
+        "frontRightX": 1920,
+        "backLeftX": 260,
+        "backRightX": 1660
+      }
+    },
+    "projects": {
+      "canvas": {
+        "width": 1920,
+        "height": 1080
+      },
+      "floor": {
+        "frontEdgeY": 1040,
+        "backEdgeY": 650,
+        "frontLeftX": 0,
+        "frontRightX": 1920,
+        "backLeftX": 180,
+        "backRightX": 1740
+      }
+    },
+    "tools": {
+      "canvas": {
+        "width": 1920,
+        "height": 1080
+      },
+      "floor": {
+        "frontEdgeY": 1030,
+        "backEdgeY": 660,
+        "frontLeftX": 0,
+        "frontRightX": 1920,
+        "backLeftX": 230,
+        "backRightX": 1690
+      }
+    },
+    "career": {
+      "canvas": {
+        "width": 1920,
+        "height": 1080
+      },
+      "floor": {
+        "frontEdgeY": 1020,
+        "backEdgeY": 700,
+        "frontLeftX": 0,
+        "frontRightX": 1920,
+        "backLeftX": 180,
+        "backRightX": 1740
+      }
+    },
+    "family": {
+      "canvas": {
+        "width": 1920,
+        "height": 1080
+      },
+      "floor": {
+        "frontEdgeY": 1010,
+        "backEdgeY": 640,
+        "frontLeftX": 0,
+        "frontRightX": 1920,
+        "backLeftX": 200,
+        "backRightX": 1720
+      }
+    },
+    "hobbies": {
+      "canvas": {
+        "width": 2880,
+        "height": 1080
+      },
+      "floor": {
+        "frontEdgeY": 1000,
+        "backEdgeY": 650,
+        "frontLeftX": 0,
+        "frontRightX": 2880,
+        "backLeftX": 100,
+        "backRightX": 2780
+      }
+    }
+  },
+  "coordinates": {
+    "x": "0 = left floor edge, 1 = right floor edge",
+    "depth": "0 = front edge, 1 = back edge",
+    "screen": "floor anchor at bottom-center; interpolate left/right edges by depth, then x across the edge",
+    "screenY": "frontEdgeY + depth * (backEdgeY - frontEdgeY)",
+    "wallPosition": "normalized center coordinates on the named wall; wall hotspots use their SVG only for interaction glow"
+  },
+  "depthToScale": {
+    "rule": "scale = 1 - 0.42 * depth",
+    "frontScale": 1,
+    "backScale": 0.58,
+    "appliesTo": ["objects", "characters"]
+  }
+}

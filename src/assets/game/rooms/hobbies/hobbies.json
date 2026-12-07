@@ -1,0 +1,81 @@
+{
+  "room": "hobbies",
+  "stage": "../shared/stage.json",
+  "objects": [
+    {
+      "file": "objects/weights.svg",
+      "screen": {
+        "x": 1070,
+        "y": 590,
+        "scale": 0.53
+      },
+      "label": "Fitness and training",
+      "opens": {
+        "type": "panel",
+        "target": "fitness"
+      },
+      "wall": "back",
+      "position": {
+        "x": 0.3715,
+        "y": 0.5463
+      },
+      "hotspot": true
+    },
+    {
+      "file": "objects/travel.svg",
+      "screen": {
+        "x": 2200,
+        "y": 590,
+        "scale": 0.53
+      },
+      "label": "Travel and time on the water",
+      "opens": {
+        "type": "panel",
+        "target": "travel"
+      },
+      "wall": "back",
+      "position": {
+        "x": 0.7639,
+        "y": 0.5463
+      },
+      "hotspot": true
+    },
+    {
+      "file": "objects/movie-games.svg",
+      "screen": {
+        "x": 580,
+        "y": 437,
+        "scale": 0.74
+      },
+      "label": "Movies and games nook",
+      "opens": {
+        "type": "panel",
+        "target": "movies-games"
+      },
+      "wall": "back",
+      "position": {
+        "x": 0.2014,
+        "y": 0.4046
+      },
+      "hotspot": true
+    },
+    {
+      "file": "objects/popcorn.svg",
+      "floor": {
+        "x": 0.12,
+        "depth": 0.15
+      },
+      "footprint": [1, 1],
+      "screen": {
+        "x": 357.0,
+        "y": 947.5,
+        "scale": 0.937
+      },
+      "label": "Popcorn and a movie",
+      "opens": {
+        "type": "panel",
+        "target": "movies"
+      }
+    }
+  ]
+}

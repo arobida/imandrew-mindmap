@@ -1,0 +1,81 @@
+{
+  "room": "family",
+  "stage": "../shared/stage.json",
+  "objects": [
+    {
+      "file": "objects/park-bench.svg",
+      "floor": {
+        "x": 0.47,
+        "depth": 0.17
+      },
+      "footprint": [4, 2],
+      "screen": {
+        "x": 904.4,
+        "y": 947.1,
+        "scale": 0.929
+      },
+      "label": "David and Ethan\u2019s park bench",
+      "opens": {
+        "type": "panel",
+        "target": "family"
+      }
+    },
+    {
+      "file": "objects/father-baby.svg",
+      "screen": {
+        "x": 841,
+        "y": 314,
+        "scale": 0.59
+      },
+      "label": "Father and baby keepsake",
+      "opens": {
+        "type": "panel",
+        "target": "fatherhood"
+      },
+      "wall": "back",
+      "position": {
+        "x": 0.438,
+        "y": 0.2907
+      },
+      "hotspot": true
+    },
+    {
+      "file": "objects/david-photo.svg",
+      "screen": {
+        "x": 636,
+        "y": 332,
+        "scale": 0.42
+      },
+      "label": "David\u2019s photo",
+      "opens": {
+        "type": "panel",
+        "target": "david"
+      },
+      "wall": "back",
+      "position": {
+        "x": 0.3312,
+        "y": 0.3074
+      },
+      "hotspot": true
+    },
+    {
+      "file": "objects/ethan-photo.svg",
+      "screen": {
+        "x": 1452,
+        "y": 175,
+        "scale": 0.44
+      },
+      "label": "Ethan\u2019s photo",
+      "opens": {
+        "type": "panel",
+        "target": "ethan"
+      },
+      "wall": "back",
+      "position": {
+        "x": 0.7562,
+        "y": 0.162
+      },
+      "hotspot": true
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "developer_avatar",
+      "kind": "illustration",
+      "status": "existing",
+      "purpose": "Hero portrait overlapping the ANDREW wordmark",
+      "requirements": ["Crop with object-fit: cover to a portrait frame; source file is 1536x1024"],
+      "role": "editorial_illustration",
+      "sectionIds": ["hero"],
+      "aspectRatio": "3:2",
+      "composition": "Stylized portrait of Andrew, face centred. Crop to a 4:5 frame centred on the face for the overlap rectangle.",
+      "source": {
+        "kind": "project",
+        "reference": "public/art/developer-avatar.png"
+      },
+      "destination": "public/art/developer-avatar.png"
+    },
+    {
+      "id": "glitch_to_glory",
+      "kind": "illustration",
+      "status": "existing",
+      "purpose": "Full-width 16:9 strip below the tools grid",
+      "requirements": ["Source is 1536x1024; crop slightly to 16:9 with cover"],
+      "role": "editorial_illustration",
+      "sectionIds": ["tools"],
+      "aspectRatio": "3:2",
+      "composition": "'From Glitch to Glory' art, centred crop, with the caption below the image",
+      "source": {
+        "kind": "project",
+        "reference": "public/art/glitch-to-glory.png"
+      },
+      "destination": "public/art/glitch-to-glory.png"
+    },
+    {
+      "id": "father_and_baby",
+      "kind": "illustration",
+      "status": "existing",
+      "purpose": "Left image of the family pair",
+      "requirements": ["Crop to 1:1 with cover"],
+      "role": "editorial_illustration",
+      "sectionIds": ["family"],
+      "aspectRatio": "3:2",
+      "composition": "Father holding baby, subject centred, crop to a centred square",
+      "source": {
+        "kind": "project",
+        "reference": "public/art/father-and-baby.png"
+      },
+      "destination": "public/art/father-and-baby.png"
+    },
+    {
+      "id": "boys_on_bench",
+      "kind": "illustration",
+      "status": "existing",
+      "purpose": "Right image of the family pair",
+      "requirements": ["Crop to 1:1 with cover"],
+      "role": "editorial_illustration",
+      "sectionIds": ["family"],
+      "aspectRatio": "3:2",
+      "composition": "Two boys on a park bench, crop to a centred square",
+      "source": {
+        "kind": "project",
+        "reference": "public/art/boys-on-bench.png"
+      },
+      "destination": "public/art/boys-on-bench.png"
+    },
+    {
+      "id": "developer_at_desk",
+      "kind": "illustration",
+      "status": "existing",
+      "purpose": "Fitness/discipline card image in the hobbies row",
+      "requirements": ["Crop to 3:4 with cover"],
+      "role": "editorial_illustration",
+      "sectionIds": ["hobbies"],
+      "aspectRatio": "3:2",
+      "composition": "Andrew at his desk, centre crop to 3:4, label pill at the bottom-left",
+      "source": {
+        "kind": "project",
+        "reference": "public/art/developer-at-desk.png"
+      },
+      "destination": "public/art/developer-at-desk.png"
+    },
+    {
+      "id": "travel_island",
+      "kind": "illustration",
+      "status": "existing",
+      "purpose": "Travel card image in the hobbies row",
+      "requirements": ["Crop to 3:4 with cover; source is 1024x1024"],
+      "role": "editorial_illustration",
+      "sectionIds": ["hobbies"],
+      "aspectRatio": "1:1",
+      "composition": "Hobbies island art, centre crop to 3:4",
+      "source": {
+        "kind": "project",
+        "reference": "public/art/islands/hobbies.png"
+      },
+      "destination": "public/art/islands/hobbies.png"
+    },
+    {
+      "id": "movie_night",
+      "kind": "illustration",
+      "status": "existing",
+      "purpose": "Movies and games card image in the hobbies row",
+      "requirements": ["Crop to 3:4 with cover"],
+      "role": "editorial_illustration",
+      "sectionIds": ["hobbies"],
+      "aspectRatio": "3:2",
+      "composition": "Popcorn and movie night, centre crop to 3:4",
+      "source": {
+        "kind": "project",
+        "reference": "public/art/movie-night.png"
+      },
+      "destination": "public/art/movie-night.png"
+    },
+    {
+      "id": "font_paytone_one",
+      "kind": "font",
+      "status": "ready",
+      "purpose": "Display, headings and wordmark",
+      "requirements": [
+        "@font-face family 'Paytone One', weight 400, font-display swap",
+        "OFL notice saved at public/fonts/OFL-paytoneone.txt"
+      ],
+      "role": "font",
+      "sectionIds": [
+        "hero",
+        "about",
+        "manifesto",
+        "tools",
+        "career",
+        "stack",
+        "family",
+        "hobbies",
+        "contact",
+        "footer"
+      ],
+      "source": {
+        "kind": "external",
+        "reference": "https://github.com/google/fonts/tree/main/ofl/paytoneone",
+        "license": "SIL Open Font License 1.1",
+        "contentType": "application/octet-stream"
+      },
+      "destination": "public/fonts/PaytoneOne-Regular.ttf"
+    },
+    {
+      "id": "font_roboto_mono",
+      "kind": "font",
+      "status": "ready",
+      "purpose": "Body, labels, nav, buttons, code",
+      "requirements": [
+        "Variable font: @font-face family 'Roboto Mono', font-weight 100 700, font-display swap; use 400/500/700",
+        "OFL notice saved at public/fonts/OFL-robotomono.txt"
+      ],
+      "role": "font",
+      "sectionIds": [
+        "hero",
+        "about",
+        "manifesto",
+        "tools",
+        "career",
+        "stack",
+        "family",
+        "hobbies",
+        "contact",
+        "footer"
+      ],
+      "source": {
+        "kind": "external",
+        "reference": "https://github.com/google/fonts/tree/main/ofl/robotomono",
+        "license": "SIL Open Font License 1.1",
+        "contentType": "application/octet-stream"
+      },
+      "destination": "public/fonts/RobotoMono[wght].ttf"
+    }
+  ]
+}

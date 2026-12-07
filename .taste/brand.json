@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "foundation": {
+    "strategy": "extend",
+    "existingAssets": [
+      "src/style.css (palette tokens --bg #050816, --neon #3ef2ff, --gold #ffc94a, --hot #ff3d9a; Space Grotesk + JetBrains Mono)",
+      "src/main.ts + src/fluid.ts (3D island mind-map, WebGPU fluid, HUD, day/night toggle)",
+      "src/content.ts (all copy, facts, links)",
+      "public/favicon.svg",
+      "public/art/developer-avatar.png",
+      "public/art/glitch-to-glory.png",
+      "public/art/father-and-baby.png",
+      "public/art/boys-on-bench.png",
+      "public/art/developer-at-desk.png",
+      "public/art/movie-night.png",
+      "public/art/workshop-island.png",
+      "public/art/mindmap-world.png",
+      "public/art/islands/*.png",
+      "Text handle @theafr"
+    ],
+    "assetActions": [
+      {
+        "asset": "src/content.ts copy, facts, numbers and links",
+        "action": "protect",
+        "reason": "The brief locks all verified facts and links."
+      },
+      {
+        "asset": "public/art illustrations (avatar, glitch-to-glory, family, desk, movie night)",
+        "action": "preserve",
+        "reason": "Supplied original art that carries the real content. Frame it in the anchor's hard-edged media rectangles."
+      },
+      {
+        "asset": "Text handle @theafr",
+        "action": "evolve",
+        "reason": "There is no logo file. Use the handle as a heavy uppercase wordmark, the way the anchor nav sets its name, with the accent only on the @ glyph."
+      },
+      {
+        "asset": "Neon navy/cyan/gold/pink palette and day/night toggle",
+        "action": "retire",
+        "reason": "The user asked to follow a stark monochrome reference. Navy-and-cyan is also the category default to avoid. One accent replaces three."
+      },
+      {
+        "asset": "Space Grotesk / JetBrains Mono",
+        "action": "retire",
+        "reason": "The user's restyle request allows replacement. The persisted draw assigns the display and mono families."
+      },
+      {
+        "asset": "3D island mind-map, HUD and WebGPU fluid as the primary navigation",
+        "action": "retire",
+        "reason": "The anchor is a linear editorial scroll with numbered sections. The island art can still appear as framed media."
+      },
+      {
+        "asset": "public/favicon.svg",
+        "action": "preserve",
+        "reason": "An existing functional asset. Recolor it to the new palette only if Build touches it."
+      }
+    ],
+    "lockedDecisions": [
+      "Keep all copy, numbers, names, email and résumé links from src/content.ts exactly.",
+      "Keep accessibility: focus-visible, alt text, the aria meter label, and reduced motion.",
+      "Vanilla TypeScript with Vite+, no framework.",
+      "Copy nothing from psychoscript.com or obvia. Take style cues only."
+    ],
+    "assumptions": [
+      "psychoscript.com was not browsed. The obvia anchor stands in for its stark editorial studio look, as the selected deck intends.",
+      "Light theme only, with dark full-bleed sections in sequence. The dark theme toggle is dropped.",
+      "Per the typography draw, the display category takes its first family (Paytone One) and the mono labels take Roboto Mono. Mono also carries body copy, to stay within two families and to suit a developer portfolio."
+    ]
+  },
+  "creativeDirection": {
+    "summary": "A monochrome editorial developer studio. Monumental heavy uppercase type, numbered mono section labels, white canvases broken by black manifesto bands, and one acid-lime accent. Andrew's illustrations sit in hard rectangles that overlap the giant type.",
+    "traits": [
+      {
+        "quality": "Monumental uppercase display type that fills the width",
+        "boundary": "not shrunk into a polite 48px heading scale"
+      },
+      {
+        "quality": "Clinical mono labels like '01/ ABOUT'",
+        "boundary": "not decorative terminal chrome everywhere"
+      },
+      {
+        "quality": "Sharp, square-cornered media",
+        "boundary": "not rounded cards, glows or drop shadows"
+      },
+      {
+        "quality": "A single lime accent",
+        "boundary": "not a multi-color or gradient palette"
+      }
+    ],
+    "productiveTension": "Brutal studio-poster typography set against warm personal content (family, kids, hobbies). The type stays loud while the copy stays plain and human.",
+    "signatureDevice": {
+      "description": "A media rectangle that overlaps and partly covers the first letters of a viewport-wide uppercase wordmark ('ANDREW' or '@THEAFR'), taken from the anchor hero, where a photo covers the 'O' of the wordmark.",
+      "status": "candidate",
+      "invariants": [
+        "The wordmark spans the content width edge to edge, on one line on desktop.",
+        "The media sits on top of the type at the start of the wordmark and covers no more than about 20% of it.",
+        "Media has square corners, no border and no shadow.",
+        "Use it only in the hero. One echo is allowed in Contact."
+      ]
+    },
+    "restraint": "Lime appears only on section-number digits, the @ in the wordmark, the primary button and focus rings. Hairline rules appear only inside dark manifesto bands, never as a page-wide grid.",
+    "avoid": [
+      "Rounded cards",
+      "Neon glows",
+      "Gradients",
+      "Navy and cyan",
+      "Icon clutter",
+      "Fake client logo marquees",
+      "Hand-drawn SVG icons",
+      "Boxing plain prose in cards",
+      "More than one accent"
+    ]
+  },
+  "colorPalette": [
+    {
+      "name": "Light Canvas",
+      "value": "#F7F7F7",
+      "usage": "Dominant. canvas token in the light theme."
+    },
+    {
+      "name": "Light Surface",
+      "value": "#FDFDFD",
+      "usage": "Dominant. surface token in the light theme."
+    },
+    {
+      "name": "Light Surface alt",
+      "value": "#DEDEDE",
+      "usage": "Supporting. surface alt token in the light theme."
+    },
+    {
+      "name": "Light Text",
+      "value": "#121212",
+      "usage": "Semantic. text token in the light theme."
+    },
+    {
+      "name": "Light Text muted",
+      "value": "#4D4D4D",
+      "usage": "Semantic. text muted token in the light theme."
+    },
+    {
+      "name": "Light Divider",
+      "value": "#C4C4C4",
+      "usage": "Semantic. divider token in the light theme."
+    },
+    {
+      "name": "Light Control border",
+      "value": "#696969",
+      "usage": "Semantic. control border token in the light theme."
+    },
+    {
+      "name": "Light Accent",
+      "value": "#C8F31D",
+      "usage": "Sparse accent. accent token in the light theme."
+    },
+    {
+      "name": "Light Accent hover",
+      "value": "#B3DB00",
+      "usage": "Semantic. accent hover token in the light theme."
+    },
+    {
+      "name": "Light On accent",
+      "value": "#000000",
+      "usage": "Semantic. on accent token in the light theme."
+    },
+    {
+      "name": "Light Accent text",
+      "value": "#3A4900",
+      "usage": "Sparse accent. accent text token in the light theme."
+    },
+    {
+      "name": "Light Focus ring",
+      "value": "#536700",
+      "usage": "Semantic. focus ring token in the light theme."
+    }
+  ],
+  "typefaces": [
+    {
+      "family": "Paytone One",
+      "source": "https://fonts.google.com/specimen/Paytone+One (OFL, github.com/google/fonts/tree/main/ofl/paytoneone)",
+      "roles": ["display wordmark", "h1-h3", "stat numerals", "nav wordmark"],
+      "weights": [400]
+    },
+    {
+      "family": "Roboto Mono",
+      "source": "https://fonts.google.com/specimen/Roboto+Mono (OFL, github.com/google/fonts/tree/main/ofl/robotomono)",
+      "roles": ["body", "section labels", "nav links", "buttons", "code commands", "captions"],
+      "weights": [400, 500, 700]
+    }
+  ],
+  "interfaceDirection": "The page is a linear scroll at a max width of 1440px with 4vw gutters. A fixed black nav bar (64px) holds the uppercase wordmark on the left and uppercase mono links on the right; on mobile it collapses to a two-line hamburger that opens a full-screen black menu. Each section opens with a mono label such as '02/ TOOLS': the digits are lime on dark sections and the text is muted gray, uppercase, tracked +0.04em. Headlines are uppercase Paytone, left-aligned, max 18ch per line in statement blocks. Stats follow the anchor's 4-column row (big numeral over a muted mono caption) and stack on mobile. Surfaces alternate: white hero, white about, black manifesto/stack band, white tools, white career, black contact. Radius is 0 everywhere except the pill used for small badges. There are no shadows. Cards exist only for the four tools and the career jobs: a white card with a 1px #E4E4E4 top rule, mono meta, a Paytone title, and a code line on a #F2F2F2 strip. On hover the top rule changes to lime and the title shifts 4px. Buttons are square and uppercase mono. Focus: 2px lime outline with 3px offset, plus a black inner edge on light surfaces. Icons: none beyond an arrow glyph (→) in text.",
+  "designTokens": {
+    "typeScale": {
+      "display": "clamp(4.5rem, 1rem + 15vw, 15rem)",
+      "h1": "clamp(2.25rem, 1rem + 4.2vw, 4.5rem)",
+      "h2": "clamp(1.75rem, 1rem + 2.4vw, 3rem)",
+      "h3": "clamp(1.25rem, 1rem + 0.8vw, 1.625rem)",
+      "body": "1rem",
+      "small": "0.875rem",
+      "label": "0.8125rem"
+    },
+    "radius": {
+      "scale": ["0"],
+      "pill": "999px"
+    },
+    "spacing": {
+      "section": "clamp(5rem, 11vw, 10rem)",
+      "gutter": "clamp(1.25rem, 4vw, 4rem)",
+      "stack": "clamp(1rem, 2vw, 1.75rem)"
+    },
+    "buttons": {
+      "primary": "Square (radius 0), lime #C8F31D fill, black text, 52px tall, uppercase Roboto Mono 700 at 0.875rem with 0.06em tracking, 0 28px padding. Hover: black fill with lime text. Pressed: translateY(1px).",
+      "secondary": "Square, transparent with a 1.5px currentColor outline, 52px tall, uppercase mono. Hover: inverts fill and text."
+    },
+    "surfaces": "Canvas is #FAFAFA with #0B0B0B ink. Dark bands are #0B0B0B with #F5F5F5 ink, #8A8A8A muted text and #2A2A2A hairlines. The sequence: light hero, light about with stats, dark manifesto/stack, light tools, light career, light family/hobbies, dark contact. The nav is always dark. Cards are flat with no shadows."
+  },
+  "imageDirection": {
+    "summary": "Andrew's supplied illustrations, shown as hard-cropped editorial rectangles that read like the anchor's architectural photos.",
+    "subjects": [
+      "developer-avatar",
+      "glitch-to-glory",
+      "father-and-baby",
+      "boys-on-bench",
+      "developer-at-desk",
+      "movie-night"
+    ],
+    "treatment": "Square corners and object-fit: cover crops. Show full color only when the image is shown alone. Pair images with a lot of white space. The hero portrait overlaps the wordmark.",
+    "avoid": [
+      "Rounded frames",
+      "Drop shadows",
+      "Duotone neon filters",
+      "Ornamental SVG diagrams",
+      "Stock photos"
+    ]
+  },
+  "motionDirection": {
+    "summary": "Decisive editorial motion. Type wipes up from behind a line mask, media reveals through its frame, and lists stagger in. Native CSS, WAAPI and IntersectionObserver.",
+    "principles": [
+      "Hero entrance on load: the wordmark letters rise from a line mask, then the overlapping portrait reveals upward through its frame after a 200ms delay; establishes media-over-type layering; 650-800ms; strong ease-out cubic-bezier(0.16,1,0.3,1).",
+      "Rise reveal when a statement block or stats row enters (IntersectionObserver, threshold 0, rootMargin 0 0 10% 0, run once): lines and stats translateY 24px to 0 with opacity, staggered 80ms with a 240ms cap; ties each numeral to its caption; 500-600ms; ease-out.",
+      "Media reveal when a framed image enters (same observer, run once): clip inset from the bottom to 0 plus a 1.06 to 1 scale on the inner img only; the image settles into its fixed frame; 700ms; strong ease-out.",
+      "Slide reveal when tool cards or career jobs enter (run once): translateX 32px to 0 in sequence, 70ms stagger; reads as a timeline progressing; 500ms; ease-out.",
+      "Interaction feedback on hover, focus or press of buttons, nav links and cards: color inversion, an underline wipe, card rule turning lime and the title shifting 4px; confirms the target; 160-220ms; ease-out.",
+      "Mobile menu disclosure on hamburger tap: the full-screen panel slides down and links stagger 60ms; keeps nav context; 300-400ms; ease-out. Escape closes it and returns focus to the button."
+    ],
+    "avoid": [
+      "transition: all",
+      "Scale-from-zero entrances",
+      "Replaying reveals",
+      "Scroll-jacking",
+      "Perpetual floating",
+      "Information shown only on hover",
+      "Hiding elements that are already in view at load",
+      "Transforms on ancestors of the fixed nav"
+    ]
+  },
+  "voice": {
+    "summary": "Plain, first-person and direct, as already written in content.ts. Uppercase statements stay short. Labels are terse and numbered.",
+    "avoid": [
+      "Agency buzzwords",
+      "Invented claims or clients",
+      "Exclamation marks",
+      "Fake logo walls",
+      "Placeholder text"
+    ]
+  }
+}

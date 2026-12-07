@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "roboto",
+        "createdAt": "2026-12-06T17:04:34.084Z",
+        "reason": "agent decision: Roboto Mono was chosen in the earlier TasteCode brand step and its files ship in public/fonts"
+      }
+    ]
+  }
+}
