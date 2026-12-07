@@ -2,6 +2,7 @@ import "./style.css";
 import { initBoys } from "./boys.ts";
 import { goTo, initCamera } from "./camera.ts";
 import { initGlow } from "./glow.ts";
+import { initGameUI } from "./game-ui.ts";
 import { initMinimap } from "./minimap.ts";
 import { GAP, HOUSE, rooms, type Room } from "./house.ts";
 
@@ -76,6 +77,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
     room?.style.setProperty("--py", ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
   });
 initMinimap();
+initGameUI();
 idle(() => void initGlow());
 
 // Hide broken images; the tinted room box and dashed hit areas remain.
