@@ -3,7 +3,7 @@ import { initBoys } from "./boys.ts";
 import { goTo, initCamera } from "./camera.ts";
 import { initGlow } from "./glow.ts";
 import { initMinimap } from "./minimap.ts";
-import { DAD_IDLE_SHEET, DAD_SHEET, GAP, HOUSE, rooms, type Room } from "./house.ts";
+import { GAP, HOUSE, rooms, type Room } from "./house.ts";
 
 const TINTS = ["#ffd23f", "#3ee0a8", "#ff7a2f", "#8a5cff", "#ff5fa2", "#4cc9ff", "#c9b8ff"];
 const dlgId = (r: Room, hid: string) => `dlg-${r.id}-${hid}`;
@@ -20,7 +20,7 @@ const roomHtml = (r: Room, i: number) => `
         `<button class="prop" type="button" aria-label="${h.label}" data-dlg="${dlgId(r, h.id)}" style="left:${pct(h.x)};top:${pct(h.y)};width:${pct(h.w)};height:${pct(h.h)};z-index:${Math.round(h.depth * 100)}">${h.photos ? `<span class="frames" style="gap:${(GAP / (h.photos.reduce((a, p) => a + p.w / p.h, 0) + GAP * (h.photos.length - 1))) * 100}%">${h.photos.map((p) => `<span class="frame" style="aspect-ratio:${p.w}/${p.h}"><img data-src="${p.src}" alt="" /></span>`).join("")}</span>` : `<img data-src="${h.prop}" alt="" />`}</button>`,
     )
     .join("")}
-  <button class="dad" type="button" aria-label="Dad, ${r.title}" data-dlg="${r.hotspots[0] ? dlgId(r, r.hotspots[0].id) : ""}" style="left:${pct(r.dad.x)};top:${pct(r.dad.y)};width:${pct(r.dad.w)};height:${pct(r.dad.h)};z-index:${Math.round(r.dad.y + r.dad.h)}">${r.id === "about" ? `<span class="sheet idle" style="--n:6"><img data-src="${DAD_IDLE_SHEET}" alt="" /></span>` : `<span class="sheet" style="--n:6;--f:${r.dad.frame}"><img data-src="${DAD_SHEET}" alt="" /></span>`}</button>
+  <button class="dad" type="button" aria-label="Dad, ${r.title}" data-dlg="${r.hotspots[0] ? dlgId(r, r.hotspots[0].id) : ""}" style="left:${pct(r.dad.x)};top:${pct(r.dad.y)};width:${pct(r.dad.w)};height:${pct(r.dad.h)};z-index:${Math.round(r.dad.y + r.dad.h)}"><span class="sheet idle" style="--n:6"><img data-src="${r.dad.idle}" alt="" /></span></button>
 </section>`;
 
 const dialogHtml = (r: Room) =>

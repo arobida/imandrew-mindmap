@@ -82,8 +82,10 @@ sheet() {
   echo "  $name-sheet: ${#frames[@]} x ${w}x420"
 }
 for b in david ethan; do sheet "$b" "$b-run1" "$b-run2" "$b-jump" "$b-crouch"; done
-sheet dad dad-about dad-projects dad-career dad-tools dad-family dad-hobbies
-sheet dad-idle dad-idle1 dad-idle2 dad-idle3 dad-idle4 dad-idle5 dad-idle6
+# Dad: one 6-frame idle loop per room pose (dad-<room>-idle1..6.png).
+for r in about projects career tools family hobbies; do
+  sheet "dad-$r-idle" "dad-$r-idle"{1..6}
+done
 
 echo
 echo "== sizes (public/game)"

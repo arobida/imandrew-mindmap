@@ -455,21 +455,10 @@ dialog h3 {
   }
 }
 
-/* Dad idle: breathing via scale, occasional tilt via rotate (separate properties, no clash).
-   The idle sheet already breathes, so it only gets the tilt. */
+/* Dad idle: the sheet breathes and blinks; an occasional tilt via rotate on top. */
 .dad .sheet.idle {
-  animation: dad-tilt 11s ease-in-out infinite;
-}
-.dad .sheet:not(.idle) {
   transform-origin: 50% 100%;
-  animation:
-    dad-breathe 4s ease-in-out infinite,
-    dad-tilt 11s ease-in-out infinite;
-}
-@keyframes dad-breathe {
-  50% {
-    scale: 1.015;
-  }
+  animation: dad-tilt 11s ease-in-out infinite;
 }
 @keyframes dad-tilt {
   0%,

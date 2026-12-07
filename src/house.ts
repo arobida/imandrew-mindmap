@@ -5,10 +5,6 @@ import { EMAIL, RESUME, img, jobs, meter, tools } from "./content.ts";
 export const RECTS = rects;
 
 export const HOUSE = { w: 4096, h: 2600 };
-export const DAD_SHEET = "/game/characters/dad-sheet.webp";
-// Frame order of DAD_SHEET, built by scripts/optimize-game-assets.sh.
-export const DAD_IDLE_SHEET = "/game/characters/dad-idle-sheet.webp"; // 6-frame loop of the "about" pose
-const DAD_FRAMES = ["about", "projects", "career", "tools", "family", "hobbies"];
 
 type Box = { x: number; y: number; w: number; h: number };
 
@@ -53,7 +49,7 @@ export type Room = {
   rect: { x: number; y: number; w: number; h: number };
   image: string;
   floor: { y0: number; y1: number }; // % of room height: back and front floor line
-  dad: Box & { frame: number }; // % of room; box top-left, feet at y+h; frame in DAD_SHEET
+  dad: Box & { idle: string }; // % of room; box top-left, feet at y+h; idle = 6-frame sprite sheet
   hotspots: Hotspot[];
 };
 
@@ -84,7 +80,7 @@ const room = (
     rect: RECTS[id],
     image: `/game/rooms/${id}.webp`,
     floor: FLOORS[id],
-    dad: { frame: DAD_FRAMES.indexOf(id), ...P.dad },
+    dad: { idle: `/game/characters/dad-${id}-idle-sheet.webp`, ...P.dad },
     hotspots: hs.map(([hid, label, panel]) => {
       const photos = PHOTOS[hid];
       let { x, y, w, h } = P[hid];
