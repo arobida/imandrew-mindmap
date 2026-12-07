@@ -38,6 +38,17 @@ export function cameraAt(t: number, vw: number, vh: number, pan = 0): Cam {
   return { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, s: a.s + (b.s - a.s) * e };
 }
 
+/** World rect visible on phones at scroll t: one room at a time, eased like the camera between stops. */
+export function clipAt(t: number) {
+  const c = Math.min(Math.max(t, 0), stops.length - 1);
+  const i = Math.min(Math.floor(c), stops.length - 2);
+  const f = c - i;
+  const e = f * f * (3 - 2 * f);
+  const [a, b] = [stops[i], stops[i + 1]];
+  const mix = (k: "x" | "y" | "w" | "h") => a[k] + (b[k] - a[k]) * e;
+  return { x: mix("x"), y: mix("y"), w: mix("w"), h: mix("h") };
+}
+
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const stopOfHash = () => rooms.findIndex((r) => r.id === location.hash.slice(1)) + 1; // 0 = hero
 
@@ -95,6 +106,11 @@ export function initCamera(world: HTMLElement) {
     looks[1].hidden = !settled || Math.abs(panned(pan - 1) - pan) < 0.5;
     document.body.toggleAttribute("data-hero", t < 0.5);
     world.style.transform = `translate(${x}px,${y}px) scale(${s})`;
+    // Phones show one room at a time; neighbours outside the clip stay dark.
+    if (innerWidth < MOBILE) {
+      const r = clipAt(t);
+      world.style.clipPath = `inset(${r.y}px ${HOUSE.w - r.x - r.w}px ${HOUSE.h - r.y - r.h}px ${r.x}px)`;
+    } else world.style.clipPath = "";
     if (Math.abs(t - near) > 0.02) return;
     const hash = near ? `#${rooms[near - 1].id}` : "";
     if (location.hash !== hash)

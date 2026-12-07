@@ -1,6 +1,6 @@
 import { expect, test } from "vite-plus/test";
 import { HOUSE, rooms } from "./house.ts";
-import { cameraAt } from "./camera.ts";
+import { cameraAt, clipAt } from "./camera.ts";
 
 const [vw, vh] = [1600, 900];
 
@@ -84,4 +84,9 @@ test("phone: a room covers the screen, centred on Dad unless that crosses the ro
     expect(dadX).toBeLessThan(w);
     if (left < -1e-6 && right > w + 1e-6) expect(Math.abs(dadX - w / 2)).toBeLessThan(1);
   });
+});
+
+test("phone clip: whole house at the hero, exactly one room at each stop", () => {
+  expect(clipAt(0)).toEqual({ x: 0, y: 0, w: HOUSE.w, h: HOUSE.h });
+  rooms.forEach((r, i) => expect(clipAt(i + 1)).toEqual(r.rect));
 });
