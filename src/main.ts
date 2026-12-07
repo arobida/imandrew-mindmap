@@ -1,7 +1,6 @@
 import { loadSheet } from "./sheet.ts";
 import "./style.css";
 import { initBoys } from "./boys.ts";
-import { initDepth } from "./depth.ts";
 import { goTo, initCamera } from "./camera.ts";
 import { initGlow } from "./glow.ts";
 import { initMinimap } from "./minimap.ts";
@@ -84,7 +83,9 @@ const idle = (fn: () => void) =>
     ? requestIdleCallback(fn, { timeout: 2000 })
     : setTimeout(fn, 200);
 idle(() => initBoys(world));
-idle(() => void initDepth());
+// TypeGPU (~85 KB gz) loads only when the 2.5D prototype is asked for.
+if (new URLSearchParams(location.search).has("depth"))
+  idle(() => void import("./depth.ts").then((m) => m.initDepth()));
 
 // Parallax: pointer position over the stage (-1..1) sets --px/--py on the active room.
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches)

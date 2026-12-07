@@ -1,6 +1,8 @@
+import typegpu from "unplugin-typegpu/vite";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
+  plugins: [typegpu()],
   staged: {
     "*": "vp check --fix",
   },

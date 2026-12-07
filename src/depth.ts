@@ -1,41 +1,14 @@
 // 2.5D prototype: the About room painting drawn through a depth map with parallax occlusion (WebGPU).
 // Opt-in with ?depth. Without WebGPU, or under reduced motion, the room keeps its plain CSS background.
+import tgpu, { common, d, std } from "typegpu";
 import { rooms } from "./house.ts";
 
 const ROOM = "about";
 const DEPTH = `/game/rooms/${ROOM}-depth.webp`;
 const AMOUNT = 0.035; // max UV shift of the nearest pixels; the far wall moves opposite by as much
 
-const WGSL = /* wgsl */ `
-struct U { off: vec2f, _pad: vec2f };
-@group(0) @binding(0) var<uniform> u: U;
-@group(0) @binding(1) var samp: sampler;
-@group(0) @binding(2) var color: texture_2d<f32>;
-@group(0) @binding(3) var depth: texture_2d<f32>;
-
-struct V { @builtin(position) pos: vec4f, @location(0) uv: vec2f };
-
-@vertex fn vs(@builtin(vertex_index) i: u32) -> V {
-  let p = vec2f(f32((i << 1u) & 2u), f32(i & 2u)); // fullscreen triangle
-  var o: V;
-  o.pos = vec4f(p * 2.0 - 1.0, 0.0, 1.0);
-  o.uv = vec2f(p.x, 1.0 - p.y);
-  return o;
-}
-
-// Steep parallax: walk from the nearest layer back and stop at the first surface the ray meets,
-// so near furniture slides over (and hides) the wall behind it. Depth: 1 = near, 0 = far.
-@fragment fn fs(v: V) -> @location(0) vec4f {
-  let n = 24.0;
-  var uv = v.uv;
-  var h = 1.0;
-  for (var i = 0.0; i < n; i += 1.0) {
-    h = 1.0 - i / n;
-    uv = v.uv - u.off * (h - 0.5);
-    if (textureSampleLevel(depth, samp, uv, 0.0).r >= h) { break; }
-  }
-  return textureSampleLevel(color, samp, clamp(uv, vec2f(0.0), vec2f(1.0)), 0.0);
-}`;
+// The painting's uniform: how far the nearest surface shifts, in UV.
+const Off = d.struct({ off: d.vec2f });
 
 const bitmap = async (url: string) =>
   createImageBitmap(await (await fetch(url)).blob(), { colorSpaceConversion: "none" });
@@ -47,9 +20,12 @@ export async function initDepth() {
   const def = rooms.find((r) => r.id === ROOM);
   if (!room || !def) return;
 
-  const adapter = await navigator.gpu.requestAdapter();
-  if (!adapter) return;
-  const device = await adapter.requestDevice();
+  let root: Awaited<ReturnType<typeof tgpu.init>>;
+  try {
+    root = await tgpu.init();
+  } catch {
+    return; // no adapter/device: keep the CSS background
+  }
   let img: ImageBitmap, dep: ImageBitmap;
   try {
     [img, dep] = await Promise.all([bitmap(def.image), bitmap(DEPTH)]);
@@ -58,45 +34,42 @@ export async function initDepth() {
   }
 
   const tex = (b: ImageBitmap) => {
-    const t = device.createTexture({
-      size: [b.width, b.height],
-      format: "rgba8unorm",
-      usage:
-        GPUTextureUsage.TEXTURE_BINDING |
-        GPUTextureUsage.COPY_DST |
-        GPUTextureUsage.RENDER_ATTACHMENT,
-    });
-    device.queue.copyExternalImageToTexture({ source: b }, { texture: t }, [b.width, b.height]);
-    return t;
+    const t = root
+      .createTexture({ size: [b.width, b.height], format: "rgba8unorm" })
+      .$usage("sampled", "render");
+    t.write(b);
+    return t.createView(d.texture2d(d.f32));
   };
+  const color = tex(img);
+  const depth = tex(dep);
+  const samp = root.createSampler({ magFilter: "linear", minFilter: "linear" });
+  const u = root.createUniform(Off);
+
+  // Steep parallax: walk from the nearest layer back and stop at the first surface the ray meets,
+  // so near furniture slides over (and hides) the wall behind it. Depth: 1 = near, 0 = far.
+  const parallax = tgpu.fragmentFn({ in: { uv: d.vec2f }, out: d.vec4f })(({ uv: base }) => {
+    "use gpu";
+    const n = d.f32(24);
+    let uv = d.vec2f(base);
+    for (let i = d.f32(0); i < n; i += 1) {
+      const h = 1 - std.div(i, n);
+      uv = std.sub(base, std.mul(u.$.off, h - 0.5));
+      if (std.textureSampleLevel(depth.$, samp.$, uv, 0).x >= h) {
+        break;
+      }
+    }
+    return std.textureSampleLevel(color.$, samp.$, std.clamp(uv, d.vec2f(0), d.vec2f(1)), 0);
+  });
 
   const canvas = document.createElement("canvas");
   canvas.className = "depth";
   canvas.width = img.width;
   canvas.height = img.height;
-  const ctx = canvas.getContext("webgpu");
-  if (!ctx) return;
-  const format = navigator.gpu.getPreferredCanvasFormat();
-  ctx.configure({ device, format, alphaMode: "opaque" });
-
-  const module = device.createShaderModule({ code: WGSL });
-  const pipeline = device.createRenderPipeline({
-    layout: "auto",
-    vertex: { module, entryPoint: "vs" },
-    fragment: { module, entryPoint: "fs", targets: [{ format }] },
-  });
-  const ubuf = device.createBuffer({
-    size: 16,
-    usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
-  });
-  const bind = device.createBindGroup({
-    layout: pipeline.getBindGroupLayout(0),
-    entries: [
-      { binding: 0, resource: { buffer: ubuf } },
-      { binding: 1, resource: device.createSampler({ magFilter: "linear", minFilter: "linear" }) },
-      { binding: 2, resource: tex(img).createView() },
-      { binding: 3, resource: tex(dep).createView() },
-    ],
+  const ctx = root.configureContext({ canvas, alphaMode: "opaque" });
+  const pipeline = root.createRenderPipeline({
+    vertex: common.fullScreenTriangle,
+    fragment: parallax,
+    targets: { format: navigator.gpu.getPreferredCanvasFormat() },
   });
 
   room.prepend(canvas);
@@ -121,7 +94,7 @@ export async function initDepth() {
   });
 
   // The view offset comes from where the room sits on screen (scroll, mobile pan) plus the pointer.
-  const cur = new Float32Array(4);
+  const cur = [0, 0];
   let raf = 0;
   const frame = () => {
     raf = 0;
@@ -134,26 +107,11 @@ export async function initDepth() {
     const ty = Math.max(-1, Math.min(1, py - sy * 2)) * AMOUNT * 0.6;
     cur[0] += (tx - cur[0]) * 0.12; // ease toward the target so motion stays soft
     cur[1] += (ty - cur[1]) * 0.12;
-    device.queue.writeBuffer(ubuf, 0, cur);
+    u.write({ off: d.vec2f(cur[0], cur[1]) });
     // Same shift as the shader, in room pixels: a surface at depth z moves by off * (z - 0.5).
     room.style.setProperty("--ox", `${(cur[0] * room.offsetWidth).toFixed(2)}px`);
     room.style.setProperty("--oy", `${(cur[1] * room.offsetHeight).toFixed(2)}px`);
-    const enc = device.createCommandEncoder();
-    const pass = enc.beginRenderPass({
-      colorAttachments: [
-        {
-          view: ctx.getCurrentTexture().createView(),
-          loadOp: "clear",
-          storeOp: "store",
-          clearValue: [0, 0, 0, 1],
-        },
-      ],
-    });
-    pass.setPipeline(pipeline);
-    pass.setBindGroup(0, bind);
-    pass.draw(3);
-    pass.end();
-    device.queue.submit([enc.finish()]);
+    pipeline.withColorAttachment({ view: ctx, loadOp: "clear", storeOp: "store" }).draw(3);
     const settling = Math.abs(tx - cur[0]) + Math.abs(ty - cur[1]) > 1e-4;
     if (settling || room.hasAttribute("data-active")) raf = requestAnimationFrame(frame);
   };
